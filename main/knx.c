@@ -91,7 +91,13 @@ static bool socket_open(void)
      * the socket -- a socket bound to INADDR_ANY reports 0.0.0.0, and a
      * gateway told to answer there answers nowhere. */
     esp_netif_ip_info_t ip;
-    esp_netif_t *netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    esp_netif_t *netif = esp_netif_get_handle_from_ifkey("ETH_DEF");
+    if (!netif) {
+        netif = esp_netif_get_default_netif();
+    }
+    if (!netif) {
+        netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    }
     if (!netif || esp_netif_get_ip_info(netif, &ip) != ESP_OK || !ip.ip.addr) {
         set_error("no IP address yet");
         close(sock);

@@ -9,10 +9,9 @@
 #include <stdio.h>
 #include <string.h>
 
-/* Connector order on the SH1.0 header: GND, 3V3, GPIO2, GPIO1. Indexed here
- * as 1 then 2, because "input 1 is GPIO1" is the only mapping nobody has to
- * look up. */
-const int CONTACT_PINS[CONTACT_COUNT] = { 1, 2 };
+/* Waveshare ESP32-S3-ETH-8DI-8DO isolated digital inputs DI1 (GPIO4) and
+ * DI2 (GPIO5), avoiding GPIO2 which is wired to CAN_TX on this board. */
+const int CONTACT_PINS[CONTACT_COUNT] = { 4, 5 };
 
 void contact_deb_reset(contact_deb_t *st, uint32_t now_ms)
 {

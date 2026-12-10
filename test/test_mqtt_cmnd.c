@@ -99,7 +99,7 @@ uds_result_t can_read_did(uint16_t ecu, uint16_t did, uint8_t *buf, size_t size,
     return (uds_result_t){UDS_OK, 0};
 }
 const char *uds_strerror(uds_result_t result) { (void)result; return "error"; }
-const int CONTACT_PINS[CONTACT_COUNT] = {1, 2};
+const int CONTACT_PINS[CONTACT_COUNT] = {4, 5};
 bool contact_parse_onoff(const char *s, size_t len, bool *on)
 { (void)s; (void)len; (void)on; return false; }
 bool contact_output_set(int i, bool on) { (void)i; (void)on; return false; }

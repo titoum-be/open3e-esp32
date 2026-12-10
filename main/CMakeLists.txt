@@ -39,12 +39,13 @@ idf_component_register(
     INCLUDE_DIRS "."
     REQUIRES
         esp_driver_gpio
+        esp_driver_spi
         esp_driver_twai
+        esp_eth
         esp_event
         esp_http_server
         esp_netif
         esp_timer
-        esp_wifi
         nvs_flash
         app_update
         esp_http_client
@@ -58,4 +59,5 @@ idf_component_register(
         esphome__wireguard
         joltwallet__littlefs
         espressif__mdns
+        espressif__w5500
 )

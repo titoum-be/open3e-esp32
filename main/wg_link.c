@@ -238,12 +238,15 @@ static void update_peer(void)
              * deliberate default sets its internal "overridden" flag, so the
              * WireGuard default installed immediately afterwards survives
              * those events. The gateway is not used for routing here. */
-            esp_netif_t *wifi = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
-            if (!wifi) {
-                wifi = esp_netif_get_default_netif();
+            esp_netif_t *netif = esp_netif_get_handle_from_ifkey("ETH_DEF");
+            if (!netif) {
+                netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
             }
-            if (wifi) {
-                esp_netif_set_default_netif(wifi);
+            if (!netif) {
+                netif = esp_netif_get_default_netif();
+            }
+            if (netif) {
+                esp_netif_set_default_netif(netif);
             }
             esp_err_t e = esp_wireguard_set_default(&ctx);
             if (e == ESP_OK) {

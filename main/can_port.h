@@ -18,9 +18,9 @@
 #include "isotp.h"
 #include "uds.h"
 
-/* Waveshare ESP32-S3-RS485-CAN pin assignment. */
-#define CAN_TX_GPIO 15
-#define CAN_RX_GPIO 16
+/* Waveshare ESP32-S3-ETH-8DI-8DO pin assignment. */
+#define CAN_TX_GPIO 2
+#define CAN_RX_GPIO 3
 /* E3 controllers run the bus at 250 kbit/s. */
 #define CAN_BITRATE 250000
 
