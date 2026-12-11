@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,31 +12,31 @@
 <!-- Setup mode replaces the whole interface: with no network there is nothing
      to show, and a stripped page is what the captive portal pops up. -->
 <div id="setup" hidden>
-  <header><h1>open3e Gateway &mdash; Einrichtung</h1></header>
+  <header><h1>open3e Gateway &mdash; Setup</h1><span class="sp"></span><span class="pill" style="padding:0;overflow:hidden;display:inline-flex" title="Language / Sprache"><button type="button" data-lang-switch="en" style="border:0;padding:1px 7px;font:inherit;cursor:pointer;background:var(--accent);color:#fff">EN</button><button type="button" data-lang-switch="de" style="border:0;padding:1px 7px;font:inherit;cursor:pointer;background:transparent;color:var(--muted)">DE</button></span></header>
   <main>
     <div class="card">
-      <h2>WLAN verbinden</h2>
-      <p class="hint">Das Gerät startet nach dem Speichern neu und ist danach
-        unter <span class="mono" id="setup-host">open3e.local</span> erreichbar.</p>
+      <h2>Connect Wi-Fi</h2>
+      <p class="hint">The device restarts after saving and will then be reachable
+        at <span class="mono" id="setup-host">open3e.local</span>.</p>
       <div class="row">
-        <label><span>Netzwerk</span>
-          <select id="setup-ssid"><option value="">Suche läuft…</option></select>
+        <label><span>Network</span>
+          <select id="setup-ssid"><option value="">Scanning…</option></select>
         </label>
-        <button class="btn sec" id="setup-rescan" style="flex:0 0 auto">Erneut suchen</button>
+        <button class="btn sec" id="setup-rescan" style="flex:0 0 auto">Rescan</button>
       </div>
       <details>
-        <summary class="small muted" style="cursor:pointer;margin-bottom:10px">Netzwerk nicht in der Liste? Namen von Hand eingeben</summary>
-        <label><span>SSID (überschreibt die Auswahl oben)</span>
-          <input type="text" id="setup-ssid-manual" autocomplete="off" placeholder="z. B. FRITZ!Box 7590"></label>
+        <summary class="small muted" style="cursor:pointer;margin-bottom:10px">Network not listed? Enter name manually</summary>
+        <label><span>SSID (overrides selection above)</span>
+          <input type="text" id="setup-ssid-manual" autocomplete="off" placeholder="e.g. HomeWiFi"></label>
       </details>
-      <label><span>WLAN-Passwort</span><input type="password" id="setup-pass" autocomplete="off"></label>
-      <label><span>Gerätename (mDNS)</span><input type="text" id="setup-hostname" value="open3e"></label>
+      <label><span>Wi-Fi Password</span><input type="password" id="setup-pass" autocomplete="off"></label>
+      <label><span>Device Name (mDNS)</span><input type="text" id="setup-hostname" value="open3e"></label>
       <details>
-        <summary class="small muted" style="cursor:pointer;margin-bottom:10px">Passwort dieses Einrichtungs-Hotspots ändern</summary>
-        <label><span>Mindestens 8 Zeichen. Leer lassen behält das bisherige.</span>
+        <summary class="small muted" style="cursor:pointer;margin-bottom:10px">Change setup hotspot password</summary>
+        <label><span>At least 8 characters. Leave blank to keep current.</span>
           <input type="password" id="setup-appass" autocomplete="off"></label>
       </details>
-      <button class="btn" id="setup-save">Speichern und neu starten</button>
+      <button class="btn" id="setup-save">Save and Restart</button>
     </div>
   </main>
 </div>
@@ -49,113 +49,103 @@
   <nav>
     <button data-tab="status" class="active">Status</button>
     <button data-tab="system">System</button>
-    <button data-tab="plant">Anlage</button>
-    <button data-tab="points">Datenpunkte</button>
-    <button data-tab="meter">Passive Daten</button>
-    <button data-tab="trace">CAN-Trace</button>
-    <button data-tab="settings">Einstellungen</button>
+    <button data-tab="plant">Plant</button>
+    <button data-tab="points">Datapoints</button>
+    <button data-tab="meter">Passive Data</button>
+    <button data-tab="trace">CAN Trace</button>
+    <button data-tab="settings">Settings</button>
     <button data-tab="debug">Debug</button>
   </nav>
   <span class="sp"></span>
   <span id="hdr-can" class="pill">CAN</span>
   <span id="hdr-mqtt" class="pill">MQTT</span>
+  <span class="pill" style="padding:0;overflow:hidden;display:inline-flex" title="Language / Sprache"><button type="button" data-lang-switch="en" style="border:0;padding:1px 7px;font:inherit;cursor:pointer;background:var(--accent);color:#fff">EN</button><button type="button" data-lang-switch="de" style="border:0;padding:1px 7px;font:inherit;cursor:pointer;background:transparent;color:var(--muted)">DE</button></span>
 </header>
 
 <main>
 
 <section id="tab-status" class="active">
   <div class="card">
-    <h2>Verbindung</h2>
+    <h2>Connection</h2>
     <div class="grid">
-      <div class="kv"><div class="k">WLAN</div><div class="v" id="s-ssid">–</div></div>
-      <div class="kv"><div class="k">IP-Adresse</div><div class="v mono" id="s-ip">–</div></div>
-      <div class="kv"><div class="k">Signal</div><div class="v" id="s-rssi">–</div></div>
+      <div class="kv"><div class="k">Network</div><div class="v" id="s-ssid">–</div></div>
+      <div class="kv"><div class="k">IP Address</div><div class="v mono" id="s-ip">–</div></div>
+      <div class="kv"><div class="k">Link / Signal</div><div class="v" id="s-rssi">–</div></div>
       <div class="kv"><div class="k">WireGuard</div><div class="v" id="s-wg">–</div></div>
-      <div class="kv"><div class="k">Laufzeit</div><div class="v" id="s-uptime">–</div></div>
-      <div class="kv"><div class="k">Uhrzeit</div><div class="v" id="s-clock">–</div></div>
+      <div class="kv"><div class="k">Uptime</div><div class="v" id="s-uptime">–</div></div>
+      <div class="kv"><div class="k">Time</div><div class="v" id="s-clock">–</div></div>
     </div>
   </div>
   <div class="card">
-    <h2>CAN-Bus</h2>
+    <h2>CAN Bus</h2>
     <div class="grid">
-      <div class="kv"><div class="k">Zustand</div><div class="v" id="s-canstate">–</div></div>
-      <div class="kv"><div class="k">Busfehler</div><div class="v" id="s-buserr">–</div></div>
-      <div class="kv"><div class="k">Arbitrierung verloren</div><div class="v" id="s-arblost">–</div></div>
-      <div class="kv"><div class="k">Fehlerzähler TX / RX</div><div class="v" id="s-errcnt">–</div></div>
-      <div class="kv"><div class="k">Sendewiederholungen</div><div class="v" id="s-txretry">–</div></div>
-      <div class="kv"><div class="k">Frames verpasst</div><div class="v" id="s-rxmissed">–</div></div>
-      <div class="kv"><div class="k">Fehler beim Empfang / Senden</div><div class="v" id="s-errdir">–</div></div>
-      <div class="kv"><div class="k">Fehlerstelle im Frame</div><div class="v" id="s-errseg">–</div></div>
-      <div class="kv"><div class="k">Bus-Off-Recovery</div><div class="v" id="s-recov">–</div></div>
-      <div class="kv"><div class="k">Bus belegt von</div><div class="v" id="s-holder">–</div></div>
-      <div class="kv"><div class="k">Fremde Diagnose</div><div class="v" id="s-guard">–</div></div>
-      <div class="kv"><div class="k">Bit-Timing</div><div class="v" id="s-timing">–</div></div>
+      <div class="kv"><div class="k">State</div><div class="v" id="s-canstate">–</div></div>
+      <div class="kv"><div class="k">Bus Errors</div><div class="v" id="s-buserr">–</div></div>
+      <div class="kv"><div class="k">Arbitration Lost</div><div class="v" id="s-arblost">–</div></div>
+      <div class="kv"><div class="k">Error Counter TX / RX</div><div class="v" id="s-errcnt">–</div></div>
+      <div class="kv"><div class="k">TX Retries</div><div class="v" id="s-txretry">–</div></div>
+      <div class="kv"><div class="k">Frames Missed</div><div class="v" id="s-rxmissed">–</div></div>
+      <div class="kv"><div class="k">RX / TX Errors</div><div class="v" id="s-errdir">–</div></div>
+      <div class="kv"><div class="k">Error Segment</div><div class="v" id="s-errseg">–</div></div>
+      <div class="kv"><div class="k">Bus-Off Recoveries</div><div class="v" id="s-recov">–</div></div>
+      <div class="kv"><div class="k">Bus Held By</div><div class="v" id="s-holder">–</div></div>
+      <div class="kv"><div class="k">Foreign Diagnostics</div><div class="v" id="s-guard">–</div></div>
+      <div class="kv"><div class="k">Bit Timing</div><div class="v" id="s-timing">–</div></div>
     </div>
-    <p class="hint" style="margin:12px 0 0">250 kBit/s, TX GPIO15, RX GPIO16.
-      <b>TX-Fehlerzähler steigt, RX bleibt 0</b> heißt: gesendet, aber niemand
-      quittiert — auf CAN quittiert jeder andere aktive Knoten jedes Frame.
-      <b>Busfehler</b> zählt echte Leitungsfehler seit dem Start, nach Art
-      aufgeschlüsselt. <b>Fehler beim Empfang</b> sind Frames der Gegenstelle,
-      die beschädigt ankamen und von ihr wiederholt wurden, also ein Blick auf
-      den Signalweg zum Eingang dieses Boards; <b>beim Senden</b> sind es
-      eigene Frames, die die Firmware wiederholt. <b>Arbitrierung verloren</b> ist kein Fehler: ein anderer
-      Knoten hat im selben Bit angefangen und gewonnen, das Frame wird
-      wiederholt; es kann nur passieren, während das Gerät selbst sendet.
-      <b>TX / RX</b> sind die Live-Zähler des Controllers, sie springen bei
-      einem Fehler hoch und bauen sich mit jedem fehlerfreien Frame wieder ab.
-      <b>Frames verpasst</b> sind Antworten auf eine laufende Anfrage, die
-      der Empfangs-Interrupt nicht mehr ablegen konnte, die einzigen, die
-      diese Firmware wirklich verworfen hat. Broadcast-Frames der Anlage,
-      die niemand angefordert hat, zählen nicht mit.</p>
+    <p class="hint" style="margin:12px 0 0">250 kbps, TX GPIO2, RX GPIO3 (isolated CAN on ESP32-S3-ETH-8DI-8DO).
+      <b>TX error counter rises while RX stays 0</b> means frames are sent but
+      no peer acknowledges them — on CAN, every other active node ACKs each frame.
+      <b>Bus Errors</b> counts real physical line errors since boot, broken down by kind.
+      <b>RX errors</b> are peer frames received damaged and retried by the peer;
+      <b>TX errors</b> are frames retried by this firmware. <b>Arbitration Lost</b>
+      is normal: another node started transmitting in the same bit and won; the frame
+      is retried and can only occur while this device is transmitting.
+      <b>TX / RX</b> are live controller counters that climb on errors and recover
+      on error-free frames. <b>Frames Missed</b> are replies to an active request
+      that the RX interrupt could not queue (the only frames discarded by this
+      firmware; unsolicited broadcasts are not queued or counted).</p>
     <div class="warnbox" style="margin-top:12px">
-      <b>Nur CANH und CANL anschließen.</b> Der CAN-Teil des Boards ist
-      galvanisch getrennt: R31 (0 Ω) verbindet die CAN-Masse SGND laut
-      Schaltplan nur mit dem Ableitpunkt der RS485-Schutzdioden, nicht mit GND
-      des Boards. Eine Busmasse an der DC-Klemme oder an GND erreicht den
-      Transceiver also gar nicht, und die CAN-Klemme hat keinen Massekontakt.
-      Das deckt sich mit der Anleitung von Viessmann, GND am Stecker 91 nicht
-      anzuschließen. Frühere Fassungen dieses Hinweises behaupteten, R31
-      überbrücke die Trennung; das war falsch (Issue #14).
+      <b>Connect CANH and CANL only.</b> The CAN transceiver is galvanically
+      isolated; do not connect Viessmann plug 91 GND to board GND.
     </div>
     <div class="row" style="margin-top:14px">
-      <button class="btn" id="diag-run" style="flex:0 0 auto">Bus-Diagnose starten</button>
-      <span class="small muted" style="align-self:center">Dauert etwa 10 Sekunden.
-        Der Listen-Only-Teil sendet nichts, auch kein ACK. Auf einem Bus mit
-        weiteren Knoten stört das nicht; hängen nur die Steuerung und dieses
-        Gerät am Bus, wiederholt die Steuerung ihre Frames für die 8 Sekunden
-        ohne Quittung im Dauerlauf und erholt sich danach von selbst.</span>
+      <button class="btn" id="diag-run" style="flex:0 0 auto">Start Bus Diagnostics</button>
+      <span class="small muted" style="align-self:center">Takes about 10 seconds.
+        The listen-only pass transmits nothing, not even ACKs. If only the heating
+        controller and this gateway are on the bus, the controller will retry unACKed
+        frames for 8 seconds and recover automatically afterwards.</span>
     </div>
     <div id="diag-out" hidden style="margin-top:14px"></div>
   </div>
   <div class="card">
-    <h2>MQTT und Abfrage</h2>
+    <h2>MQTT and Polling</h2>
     <div class="grid">
       <div class="kv"><div class="k">Broker</div><div class="v" id="s-mqtt">–</div></div>
-      <div class="kv"><div class="k">Gesendet</div><div class="v" id="s-pub">–</div></div>
+      <div class="kv"><div class="k">Published</div><div class="v" id="s-pub">–</div></div>
       <div class="kv"><div class="k">Home Assistant</div><div class="v" id="s-ha">–</div></div>
-      <div class="kv"><div class="k">Aktive Datenpunkte</div><div class="v" id="s-points">–</div></div>
-      <div class="kv"><div class="k">Fehlgeschlagene Reads</div><div class="v" id="s-pollerr">–</div></div>
-      <div class="kv"><div class="k">Raw-Reads extern</div><div class="v" id="s-rawread">–</div></div>
+      <div class="kv"><div class="k">Active Datapoints</div><div class="v" id="s-points">–</div></div>
+      <div class="kv"><div class="k">Failed Reads</div><div class="v" id="s-pollerr">–</div></div>
+      <div class="kv"><div class="k">External Raw Reads</div><div class="v" id="s-rawread">–</div></div>
     </div>
   </div>
   <div class="card">
-    <h2>Auslastung</h2>
+    <h2>System Load</h2>
     <div class="grid">
-      <div class="kv"><div class="k">CPU gesamt</div><div class="v" id="s-cpu">–</div></div>
-      <div class="kv"><div class="k">Interner RAM frei</div><div class="v" id="s-ram">–</div></div>
-      <div class="kv"><div class="k">Minimum seit Start</div><div class="v" id="s-rammin">–</div></div>
-      <div class="kv"><div class="k">PSRAM frei</div><div class="v" id="s-psram">–</div></div>
+      <div class="kv"><div class="k">Total CPU</div><div class="v" id="s-cpu">–</div></div>
+      <div class="kv"><div class="k">Free Internal RAM</div><div class="v" id="s-ram">–</div></div>
+      <div class="kv"><div class="k">Min Since Boot</div><div class="v" id="s-rammin">–</div></div>
+      <div class="kv"><div class="k">Free PSRAM</div><div class="v" id="s-psram">–</div></div>
     </div>
-    <p class="hint" style="margin:12px 0 0">Der <b>interne RAM</b> ist der knappe:
-      die 8 MB PSRAM lassen eine Gesamtsumme beruhigend aussehen, während der Teil
-      ausgeht, auf den Netzwerkstack und Interrupts angewiesen sind. Die Spalte
-      <b>Stack frei</b> zeigt, wie nah eine Task ihrem Stack-Ende je gekommen ist —
-      geht sie gegen Null, stürzt sie irgendwann ab.</p>
+    <p class="hint" style="margin:12px 0 0"><b>Internal RAM</b> is the scarce
+      resource: 8 MB of PSRAM makes totals look reassuring even while internal
+      RAM needed by the network stack and interrupts runs low. <b>Free Stack</b>
+      shows the minimum watermark remaining for each task — approaching zero risks
+      a stack overflow.</p>
     <div class="tablewrap" style="margin-top:12px">
       <table id="task-table">
         <thead><tr>
-          <th>Task</th><th class="num">CPU</th><th class="num">Stack frei</th>
-          <th class="num">Prio</th><th>Core</th><th>Status</th>
+          <th>Task</th><th class="num">CPU</th><th class="num">Free Stack</th>
+          <th class="num">Prio</th><th>Core</th><th>State</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -164,61 +154,60 @@
   </div>
 
   <div class="card">
-    <h2>Gerät</h2>
+    <h2>Device</h2>
     <div class="grid">
-      <div class="kv"><div class="k">Firmware gebaut</div><div class="v" id="s-built">–</div></div>
-      <div class="kv"><div class="k">Build-Kennung</div><div class="v mono" id="s-sha">–</div></div>
+      <div class="kv"><div class="k">Firmware Built</div><div class="v" id="s-built">–</div></div>
+      <div class="kv"><div class="k">Build ID</div><div class="v mono" id="s-sha">–</div></div>
       <div class="kv"><div class="k">Version</div><div class="v" id="s-fw">–</div></div>
-      <div class="kv"><div class="k">Raw-API</div><div class="v" id="s-rawapi">–</div></div>
-      <div class="kv"><div class="k">open3e-Datenbank</div><div class="v" id="s-db">–</div></div>
+      <div class="kv"><div class="k">Raw API</div><div class="v" id="s-rawapi">–</div></div>
+      <div class="kv"><div class="k">open3e Database</div><div class="v" id="s-db">–</div></div>
     </div>
-    <div class="kv" style="margin-top:12px"><div class="k">Letzter Neustart</div>
+    <div class="kv" style="margin-top:12px"><div class="k">Last Restart</div>
       <div class="v" id="s-reset">–</div></div>
     <div id="crash-box" hidden style="margin-top:12px">
       <div class="warnbox">
-        <b id="crash-title">Die letzte Sitzung endete mit einem Absturz.</b>
+        <b id="crash-title">The previous session ended with a crash.</b>
         <div class="mono small" id="crash-info" style="margin-top:8px"></div>
-        <p class="small" style="margin:10px 0 0">Die Adressen sind ohne die
-          zugehörige ELF-Datei nicht lesbar. Mit dem passenden Build auflösen:
+        <p class="small" style="margin:10px 0 0">Addresses cannot be resolved without
+          the matching ELF file. Decode with the corresponding build:
           <span class="mono">xtensa-esp32s3-elf-addr2line -pfiaC -e
-          build/open3e-gateway.elf &lt;Adressen&gt;</span> — die Build-Kennung
-          im Bericht muss dabei mit der oben angezeigten übereinstimmen.</p>
+          build/open3e-gateway.elf &lt;addresses&gt;</span> — the Build ID in the
+          report must match the one shown above.</p>
         <button class="btn sec small" id="crash-clear"
-                style="margin-top:10px">Bericht verwerfen</button>
+                style="margin-top:10px">Discard Report</button>
       </div>
     </div>
-    <p class="hint" style="margin:12px 0 0">Die <b>Build-Kennung</b> sind die ersten
-      acht Zeichen der ELF-Prüfsumme — sie ändert sich bei jedem geänderten Byte
-      Code. Zum Vergleichen lokal <span class="mono">make fwinfo</span> aufrufen:
-      stimmen die Kennungen überein, läuft genau dieser Build auf dem Gerät.</p>
+    <p class="hint" style="margin:12px 0 0">The <b>Build ID</b> is the first
+      eight characters of the ELF checksum — it changes whenever any byte of
+      code changes. Run <span class="mono">make fwinfo</span> locally to compare:
+      if the IDs match, that exact build is running on the device.</p>
   </div>
 </section>
 
 <section id="tab-system">
   <div class="card">
-    <h2>Bus-Scan</h2>
-    <p class="hint">Sucht ECUs auf den COB-IDs 0x680–0x6EF und liest anschließend
-      deren Datenpunkte. Solange ein Scan läuft, pausiert die zyklische Abfrage.</p>
+    <h2>Bus Scan</h2>
+    <p class="hint">Searches for ECUs on COB-IDs 0x680–0x6EF and reads their
+      datapoints. Cyclic polling is paused while a scan is running.</p>
     <div class="row">
-      <label><span>Umfang</span>
+      <label><span>Scope</span>
         <select id="scan-mode">
-          <option value="known">Schnellscan – nur bekannte Datenpunkte (ca. 1 Min. pro ECU)</option>
-          <option value="full">Vollscan – DID 256 bis 4000 (10–20 Min.)</option>
+          <option value="known">Quick scan – known datapoints only (~1 min per ECU)</option>
+          <option value="full">Full scan – DID 256 to 4000 (10–20 min)</option>
         </select>
       </label>
-      <button class="btn" id="scan-start" style="flex:0 0 auto">Scan starten</button>
-      <button class="btn sec" id="scan-abort" style="flex:0 0 auto" disabled>Abbrechen</button>
+      <button class="btn" id="scan-start" style="flex:0 0 auto">Start Scan</button>
+      <button class="btn sec" id="scan-abort" style="flex:0 0 auto" disabled>Abort</button>
     </div>
     <div class="row" style="margin-top:10px">
-      <label style="flex:0 0 auto"><span>COB-ID von</span>
+      <label style="flex:0 0 auto"><span>COB-ID from</span>
         <input type="text" id="scan-lo" class="mono" value="0x680" style="width:100px"></label>
-      <label style="flex:0 0 auto"><span>bis</span>
+      <label style="flex:0 0 auto"><span>to</span>
         <input type="text" id="scan-hi" class="mono" value="0x6EF" style="width:100px"></label>
-      <button class="btn sec" id="scan-wide" style="flex:0 0 auto">gesamter Bereich 0x000–0x7FF</button>
-      <span class="small muted" style="align-self:center">Der Standardbereich
-        stammt von open3e. Er ist zu eng: Steuerverkehr wurde auf
-        <span class="mono">0x441</span> gefunden. Der volle Bereich dauert für die
-        Gerätesuche rund 7 Minuten.</span>
+      <button class="btn sec" id="scan-wide" style="flex:0 0 auto">Full range 0x000–0x7FF</button>
+      <span class="small muted" style="align-self:center">The default range comes
+        from open3e and can be too narrow: control traffic has been observed on
+        <span class="mono">0x441</span>. Scanning the full range takes around 7 minutes.</span>
     </div>
     <div id="scan-progress" hidden style="margin-top:14px">
       <div class="bar"><i id="scan-bar" style="width:0"></i></div>
@@ -226,123 +215,110 @@
     </div>
   </div>
   <div class="card">
-    <h2>Gefundene Geräte</h2>
-    <p class="hint">Der <b>Name</b> ist frei wählbar und landet im Platzhalter
-      <span class="mono">{device}</span> der MQTT-Topics — genau wie der Schlüssel
-      in open3es <span class="mono">devices.json</span>. Alles andere liest das
-      Gerät selbst vom Bus (DID 256 und 377).</p>
-    <div id="ecu-list" class="muted small">Noch kein Scan durchgeführt.</div>
-    <p class="small muted" style="margin:12px 0 0">Ergänzend lohnt der Reiter
-      <b>CAN-Trace</b>: die ID-Übersicht dort zeigt <i>passiv</i>, welche
-      Kennungen auf dem Bus tatsächlich sprechen — ganz ohne zu fragen, und
-      unabhängig davon, ob ein Gerät auf Anfragen antwortet.</p>
+    <h2>Discovered Devices</h2>
+    <p class="hint">The <b>Name</b> is freely editable and populates the
+      <span class="mono">{device}</span> placeholder in MQTT topics — just like
+      the key in open3e's <span class="mono">devices.json</span>. Everything else
+      is read from the bus (DID 256 and 377).</p>
+    <div id="ecu-list" class="muted small">No scan performed yet.</div>
+    <p class="small muted" style="margin:12px 0 0">Also check the
+      <b>CAN Trace</b> tab: its ID overview <i>passively</i> shows which CAN IDs
+      are active on the bus without sending any requests.</p>
   </div>
 </section>
 
 <section id="tab-plant">
   <div class="card">
-    <h2>Anlagenprofil</h2>
-    <p class="hint">Was hinter dem Bus steht, liest das Gerät aus dem Scan und
-      einer einmaligen <b>Sondierung</b>: Sensorstatus und Konfigurations-Datenpunkte
-      sagen, welche Teile verbaut sind (Warmwasserspeicher, Puffer, Heizkreise,
-      Heizstab, Lüfter, Ventile). Den Modellnamen gibt der Bus nicht her, nur die
-      Seriennummer und die Nennleistung.</p>
+    <h2>Plant Profile</h2>
+    <p class="hint">The gateway identifies installed hardware from the scan and
+      a one-time <b>probe</b>: sensor statuses and configuration datapoints reveal
+      what is fitted (DHW tank, buffer tank, heating circuits, backup heater,
+      fans, valves). The bus does not report the model name directly, only serial
+      number and nominal capacity.</p>
     <div class="row">
-      <button class="btn" id="plant-probe" style="flex:0 0 auto">Anlage erkennen</button>
+      <button class="btn" id="plant-probe" style="flex:0 0 auto">Detect Plant</button>
       <span id="plant-msg" class="small muted" style="align-self:center"></span>
     </div>
     <div id="plant-profile" class="grid" style="margin-top:14px"></div>
   </div>
   <div class="card">
-    <h2 id="plant-pic-title">Kältekreis und Hydraulik</h2>
-    <p class="hint">Teile, die die Sondierung nicht findet, fehlen im Bild. Die
-      Werte werden alle fünf Sekunden auf einmal gelesen, nur solange dieser
-      Reiter offen ist.</p>
+    <h2 id="plant-pic-title">Refrigerant Circuit &amp; Hydraulics</h2>
+    <p class="hint">Components not found during the probe are omitted from the diagram.
+      Values are read together every 5 seconds while this tab is open.</p>
     <div id="plant-svg" class="plant"></div>
     <p id="plant-note" class="small muted" style="margin:10px 0 0"></p>
   </div>
   <div class="card" id="card-plant-energy" hidden>
-    <h2>Stromspeicher und Photovoltaik</h2>
-    <p class="hint">Strings, Wechselrichter, Batteriemodule, Netzanschluss und
-      Hausverbrauch eines Vitocharge. Ein String ohne Spannung ist abgeblendet: nachts sind
-      das alle, tagsüber die nicht belegten. Die Werte der Module stammen aus
-      Rohdaten, deren Aufbau an einer einzelnen Anlage abgelesen ist.</p>
+    <h2>Battery Storage &amp; Photovoltaics</h2>
+    <p class="hint">Strings, inverter, battery modules, grid connection, and house
+      consumption of a Vitocharge system. Strings without voltage are dimmed (all at
+      night, unused ones during the day). Module values are decoded from raw data.</p>
     <div id="energy-svg" class="plant"></div>
   </div>
   <div class="card" id="card-plant-ctl">
-    <h2>Steuern</h2>
-    <p class="hint">Was sich an dieser Anlage einstellen lässt, nach Heizkreis
-      und Warmwasser sortiert. Angehakte Datenpunkte kommen in die Auswahl, mit
-      Home-Assistant-Häkchen und Grenzen; dort erscheinen sie als Regler. Die
-      Kennlinie bringt ihr Bild mit. Bedient wird in Home Assistant oder per
-      MQTT, nicht hier.</p>
+    <h2>Controls</h2>
+    <p class="hint">Adjustable settings on this plant, grouped by heating circuit
+      and domestic hot water. Checked datapoints are added to your selection with
+      Home Assistant discovery and write limits enabled so they appear as controls.
+      Changes are operated via Home Assistant or MQTT, not here.</p>
     <div class="warnbox" id="plant-ctl-write" hidden>
-      <b>Der Schreibzugriff ist aus.</b> Die Punkte werden aufgenommen und
-      angezeigt, Regler entstehen aber erst mit „Schreiben freigeben" unter
-      <i>Einstellungen → Bus</i>.
+      <b>Write access is disabled.</b> Datapoints are added and shown, but
+      controls are only created after enabling "Enable Write Access" under
+      <i>Settings → Bus</i>.
     </div>
     <div id="plant-ctl-list"></div>
     <div class="row" style="margin-top:12px">
-      <button class="btn" id="plant-ctl-add" style="flex:0 0 auto" disabled>In die Auswahl übernehmen</button>
+      <button class="btn" id="plant-ctl-add" style="flex:0 0 auto" disabled>Add to Selection</button>
       <span id="plant-ctl-msg" class="small muted" style="align-self:center"></span>
     </div>
-    <p class="small muted" style="margin:10px 0 0">Die Grenzen sind vorsichtig
-      gewählt und lassen sich unter <i>Datenpunkte</i> ändern. An einer Vitocal
-      250-A geprüft ist das Schreiben der Kennlinie; die übrigen Punkte führt
-      die open3e-Datenbank als schreibbar.</p>
+    <p class="small muted" style="margin:10px 0 0">Limits are conservative defaults
+      and can be adjusted under <i>Datapoints</i>. All listed items are marked writable
+      in the open3e database.</p>
   </div>
   <div class="card" id="card-plant-ha">
     <h2>Home Assistant</h2>
-    <p class="hint">Dasselbe Bild als <b>Picture-Elements-Karte</b>: die Werte
-      kommen aus den per Discovery angelegten Sensoren, das leere Schema
-      veröffentlicht das Gateway per MQTT als <b>Image-Entität</b>, damit Home
-      Assistant es selbst ausliefert, auch von unterwegs. Dafür müssen die
-      Datenpunkte des Bildes in der Auswahl stehen, mit HA-Häkchen; der erste
-      Knopf ergänzt, was fehlt. Der zweite erzeugt Bild und YAML zum Einfügen
-      in ein Dashboard (Bearbeiten → Karte hinzufügen → Manuell). Zeigt Home
-      Assistant die Image-Entität nicht an: SVG herunterladen, nach
-      <span class="mono">config/www/plant.svg</span> legen und in der YAML
-      <span class="mono">image: /local/plant.svg</span> verwenden. Für
-      Grafana, Node-RED oder eine Wandanzeige veröffentlicht das Gateway
-      außerdem jede Minute das <b>fertige Bild mit Werten</b> auf
-      <span class="mono">&lt;Basis&gt;/plant/live</span> (retained, SVG).</p>
+    <p class="hint">The same diagram as a <b>Picture Elements card</b>: values come
+      from MQTT-discovered sensors, while the background SVG is published as an
+      <b>Image entity</b> so Home Assistant can serve it remotely. Add the diagram's
+      datapoints with HA discovery enabled using the first button, then generate the
+      card YAML (Dashboard → Edit → Add Card → Manual). If Home Assistant does not
+      show the image entity, download the SVG to <span class="mono">config/www/plant.svg</span>
+      and use <span class="mono">image: /local/plant.svg</span>. For Grafana, Node-RED,
+      or wall displays, the gateway also publishes the <b>live rendered SVG</b> every
+      minute to <span class="mono">&lt;base&gt;/plant/live</span> (retained).</p>
     <div class="row">
-      <button class="btn sec" id="plant-ha-points" style="flex:0 0 auto">Datenpunkte des Schemas aufnehmen</button>
-      <button class="btn" id="plant-ha-card" style="flex:0 0 auto">Karte erzeugen</button>
-      <button class="btn sec" id="plant-ha-copy" style="flex:0 0 auto" hidden>YAML kopieren</button>
-      <button class="btn sec" id="plant-ha-download" style="flex:0 0 auto">SVG herunterladen</button>
+      <button class="btn sec" id="plant-ha-points" style="flex:0 0 auto">Add Diagram Datapoints</button>
+      <button class="btn" id="plant-ha-card" style="flex:0 0 auto">Generate Card</button>
+      <button class="btn sec" id="plant-ha-copy" style="flex:0 0 auto" hidden>Copy YAML</button>
+      <button class="btn sec" id="plant-ha-download" style="flex:0 0 auto">Download SVG</button>
       <span id="plant-ha-msg" class="small muted" style="align-self:center"></span>
     </div>
     <textarea id="plant-ha-yaml" class="mono small" rows="16" readonly hidden
               style="width:100%;margin-top:12px;white-space:pre"></textarea>
-    <p class="small muted" style="margin:10px 0 0">Die Entitäts-IDs folgen den
-      Regeln von Home Assistant für per MQTT angelegte Sensoren
-      (<span class="mono">sensor.&lt;Basis-Topic&gt;_&lt;Name&gt;</span>). Hat
-      Home Assistant eine Entität anders benannt, etwa wegen eines Namenskonflikts,
-      die ID in der YAML anpassen.</p>
+    <p class="small muted" style="margin:10px 0 0">Entity IDs follow Home Assistant's
+      MQTT sensor naming rules (<span class="mono">sensor.&lt;base_topic&gt;_&lt;name&gt;</span>).
+      If Home Assistant renamed an entity (for example due to a name conflict), adjust
+      the entity ID in the YAML accordingly.</p>
   </div>
 </section>
 
 <section id="tab-points">
   <div class="card">
-    <h2>Datenpunkte auswählen</h2>
-    <p class="hint">Unter jedem Namen steht eine <b>deutsche Lesehilfe</b>, beim
-      Bauen aus einem Glossar erzeugt (99 % der Datenpunkte). Sie ist eine
-      Wort-für-Wort-Übersetzung, keine offizielle Bezeichnung — maßgeblich
-      bleibt der englische Name. Die Suche findet beides.<br><br>
-      Jeder aktivierte Datenpunkt wird im gewählten Intervall gelesen
-      und nach MQTT gesendet. <b>JSON</b> schickt das ganze Objekt auf ein Topic,
-      <b>geflacht</b> jedes Unterfeld auf ein eigenes.</p>
+    <h2>Select Datapoints</h2>
+    <p class="hint">Names come directly from the official open3e datapoint database.<br><br>
+      Every enabled datapoint is polled at the chosen interval and published to MQTT.
+      <b>JSON</b> publishes the entire object on one topic; <b>flattened</b> publishes
+      each subfield on its own topic.</p>
     <div class="row">
-      <label><span>Gerät</span><select id="pt-ecu"></select></label>
-      <label><span>Suche</span><input type="text" id="pt-filter" placeholder="Name, deutsche Bezeichnung oder DID"></label>
-      <label style="flex:0 0 auto"><span>Anzeigen</span>
+      <label><span>Device</span><select id="pt-ecu"></select></label>
+      <label><span>Search</span><input type="text" id="pt-filter" placeholder="Name or DID"></label>
+      <label style="flex:0 0 auto"><span>Show</span>
         <span class="small" style="display:flex;gap:14px;white-space:nowrap;padding-top:6px">
-          <label style="margin:0"><input type="checkbox" id="pt-only-known" checked> nur bekannte</label>
-          <label style="margin:0"><input type="checkbox" id="pt-only-active"> nur aktive</label>
+          <label style="margin:0"><input type="checkbox" id="pt-only-known" checked> known only</label>
+          <label style="margin:0"><input type="checkbox" id="pt-only-active"> active only</label>
         </span>
       </label>
-      <button class="btn" id="pt-save" style="flex:0 0 auto">Auswahl speichern</button>
+      <button class="btn" id="pt-save" style="flex:0 0 auto">Save Selection</button>
     </div>
     <p class="small muted" id="pt-scope" style="margin:4px 0 0"></p>
   </div>
@@ -353,208 +329,196 @@
           <th style="width:34px"></th>
           <th class="num">DID</th>
           <th>Name</th>
-          <th class="num">Intervall</th>
-          <th>Modus</th>
-          <th>Topic-Suffix</th>
-          <th style="width:34px" title="Home-Assistant-Discovery">HA</th>
-          <th style="width:34px" title="Retained: der Broker behält den letzten Wert und liefert ihn jedem neuen Abonnenten sofort, statt erst nach dem nächsten Abfrageintervall">Ret.</th>
-          <th title="Benennt die Zahlen dieses Datenpunkts für Home Assistant">Beschriftungen</th>
-          <th title="Schreibgrenzen: Home Assistant bietet nur diesen Bereich an, und jeder Schreibbefehl außerhalb wird abgelehnt">Grenzen</th>
-          <th>Aktueller Wert</th>
+          <th class="num">Interval</th>
+          <th>Mode</th>
+          <th>Topic Suffix</th>
+          <th style="width:34px" title="Home Assistant Discovery">HA</th>
+          <th style="width:34px" title="Retained: the broker keeps the last value and delivers it immediately to new subscribers">Ret.</th>
+          <th title="Maps numeric values of this datapoint to labels for Home Assistant">Labels</th>
+          <th title="Write limits: Home Assistant exposes only this range, and writes outside it are rejected">Limits</th>
+          <th>Current Value</th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
     <p class="small muted" id="pt-count" style="margin:12px 0 0"></p>
-    <button class="btn sec" id="pt-more" style="margin-top:10px" hidden>Weitere 300 anzeigen</button>
+    <button class="btn sec" id="pt-more" style="margin-top:10px" hidden>Show 300 more</button>
   </div>
 </section>
 
 <section id="tab-meter">
   <div class="card">
-    <h2>Broadcast-Kanal (Collect)</h2>
-    <p class="hint">E3-Geräte senden ihre eigenen Datenpunkte unaufgefordert auf
-      einer festen CAN-ID — die Vitocharge VX3 laut E3onCAN auf
-      <span class="mono">0x451</span>, die Vitocal auf <span class="mono">0x693</span>.
-      Das ist kein ISO-TP, sondern Viessmanns eigenes Format. Die übertragenen
-      Kennungen sind aber <b>normale open3e-DIDs</b> — sie werden hier also
-      benannt und dekodiert wie jeder andere Datenpunkt.</p>
-    <p class="hint">In einem echten Mitschnitt sendet die Vitocharge ihre
-      Betriebsdaten auf <span class="mono">0x451</span> und ihre
-      <b>Regelungsart</b> (DID 2239) alle 10 Sekunden separat auf
-      <span class="mono">0x441</span>. Deshalb sind mehrere Kanäle möglich —
-      jeder bekommt seinen eigenen Zusammenbau, sonst würden ihre Segmente
-      ineinanderlaufen.</p>
+    <h2>Broadcast Channel (Collect)</h2>
+    <p class="hint">E3 devices broadcast their own datapoints unsolicited on a fixed
+      CAN ID — for example <span class="mono">0x451</span> for Vitocharge VX3 or
+      <span class="mono">0x693</span> for Vitocal. This uses Viessmann's framing
+      rather than ISO-TP, while the embedded IDs are <b>standard open3e DIDs</b>
+      and are decoded here like any other datapoint.</p>
+    <p class="hint">In practice, multiple channels can be monitored at once (e.g.
+      <span class="mono">0x451</span> and <span class="mono">0x441</span>) — each
+      CAN ID gets its own reassembly buffer so segments never mix.</p>
     <div class="warnbox">
-      Welches Gerät auf einer ID sendet, sagen am Ende die Datenpunkte selbst:
-      Sind es <span class="mono">Grid…</span>-Werte, ist es ein Zähler; sind es
-      Lade- und Batteriewerte, die Vitocharge. Die Namensspalte unten beantwortet
-      das.
+      The datapoints themselves identify which device is transmitting on an ID:
+      <span class="mono">Grid…</span> values belong to a meter, while charge and
+      battery values belong to Vitocharge.
     </div>
     <div class="row">
       <label style="flex:0 0 auto"><span>&nbsp;</span>
         <label class="small" style="margin:0"><input type="checkbox" id="co-on">
-          Broadcast-Kanal mitlesen</label>
+          Listen to broadcast channel</label>
       </label>
-      <label style="flex:0 0 auto"><span>CAN-IDs (kommagetrennt)</span>
+      <label style="flex:0 0 auto"><span>CAN IDs (comma-separated)</span>
         <input type="text" id="co-id" class="mono" value="0x451,0x441" style="width:180px"></label>
-      <button class="btn" id="co-save" style="flex:0 0 auto">Übernehmen</button>
-      <div class="kv" style="flex:0 0 auto"><div class="k">Nachrichten</div>
+      <button class="btn" id="co-save" style="flex:0 0 auto">Apply</button>
+      <div class="kv" style="flex:0 0 auto"><div class="k">Messages</div>
         <div class="v" id="co-msgs">–</div></div>
-      <div class="kv" style="flex:0 0 auto"><div class="k">unvollständig</div>
+      <div class="kv" style="flex:0 0 auto"><div class="k">Incomplete</div>
         <div class="v" id="co-bad">–</div></div>
-      <div class="kv" style="flex:0 0 auto"><div class="k">verworfen</div>
+      <div class="kv" style="flex:0 0 auto"><div class="k">Dropped</div>
         <div class="v" id="co-drop">–</div></div>
     </div>
     <div class="tablewrap" style="margin-top:12px">
       <table id="co-table">
         <thead><tr>
           <th style="width:34px"></th><th class="num">DID</th><th>Name</th>
-          <th class="num">Empfangen</th><th class="num">Intervall</th>
-          <th>Modus</th><th>Topic-Suffix</th><th>Aktueller Wert</th>
+          <th class="num">Received</th><th class="num">Interval</th>
+          <th>Mode</th><th>Topic Suffix</th><th>Current Value</th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <button class="btn" id="co-save-sel" style="margin-top:12px">Auswahl speichern</button>
+    <button class="btn" id="co-save-sel" style="margin-top:12px">Save Selection</button>
   </div>
 
   <div class="card">
-    <h2>Viessmann E380 Energiezähler</h2>
-    <p class="hint">Der E380 beantwortet keine Anfragen — er sendet unaufgefordert
-      auf den CAN-IDs 0x250–0x25D. Das Gerät hört nur mit und schreibt nichts
-      auf den Bus. Gerade IDs gehören zum Zähler mit CAN-Adresse 97, ungerade zu 98.</p>
+    <h2>Viessmann E380 Energy Meter</h2>
+    <p class="hint">The E380 does not answer queries — it broadcasts unsolicited
+      on CAN IDs 0x250–0x25D. This gateway listens passively without writing to
+      the bus. Even IDs belong to meter address 97, odd IDs to address 98.</p>
     <div class="grid">
-      <div class="kv"><div class="k">Status</div><div class="v" id="em-state">–</div></div>
-      <div class="kv"><div class="k">Empfangene Frames</div><div class="v" id="em-frames">–</div></div>
-      <div class="kv"><div class="k">Gesendet</div><div class="v" id="em-pub">–</div></div>
-      <div class="kv"><div class="k">Verworfen</div><div class="v" id="em-drop">–</div></div>
+      <div class="kv"><div class="k">State</div><div class="v" id="em-state">–</div></div>
+      <div class="kv"><div class="k">Received Frames</div><div class="v" id="em-frames">–</div></div>
+      <div class="kv"><div class="k">Published</div><div class="v" id="em-pub">–</div></div>
+      <div class="kv"><div class="k">Dropped</div><div class="v" id="em-drop">–</div></div>
     </div>
   </div>
   <div class="card">
     <h2>Frames</h2>
-    <p class="hint">Das <b>Intervall</b> ist hier eine Untergrenze, kein Zeitplan:
-      gesendet wird nur, was auch empfangen wurde. Der Zähler sendet mehrmals pro
-      Sekunde — ohne Begrenzung liefe der Broker voll.</p>
+    <p class="hint">The <b>Interval</b> is a minimum rate limit rather than a poll
+      schedule: only received frames are published. Because the meter sends multiple
+      times per second, throttling prevents flooding the broker.</p>
     <div class="tablewrap">
       <table id="em-table">
         <thead><tr>
           <th style="width:34px"></th>
-          <th>CAN-ID</th><th>Adresse</th><th>Name</th>
-          <th class="num">Intervall</th><th>Modus</th><th>Topic-Suffix</th>
-          <th>Zuletzt empfangen</th>
+          <th>CAN ID</th><th>Address</th><th>Name</th>
+          <th class="num">Interval</th><th>Mode</th><th>Topic Suffix</th>
+          <th>Last Received</th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn" id="em-save" style="flex:0 0 auto">Auswahl speichern</button>
+      <button class="btn" id="em-save" style="flex:0 0 auto">Save Selection</button>
       <label style="flex:0 0 auto"><span>&nbsp;</span>
         <label class="small" style="margin:0"><input type="checkbox" id="em-only-seen" checked>
-          nur empfangene Frames zeigen</label>
+          show received frames only</label>
       </label>
     </div>
-    <p class="small muted" style="margin:8px 0 0">Von den 14 CAN-IDs gehört die
-      Hälfte zum Zähler mit Adresse 97, die andere zu 98 — es antwortet also
-      normalerweise nur eine davon.</p>
+    <p class="small muted" style="margin:8px 0 0">Half of the 14 CAN IDs belong to
+      address 97 and the other half to 98 — normally only one meter responds.</p>
   </div>
 </section>
 
 <section id="tab-trace">
   <div class="card">
-    <h2>Mitschnitt</h2>
-    <p class="hint">Zeichnet <b>jedes</b> Frame auf dem Bus auf, auch den Verkehr
-      zwischen den Geräten untereinander — dort steht, wie ein Gerät ein anderes
-      kommandiert. Selbst gesendete Frames sind mit <span class="mono">TX</span>
-      markiert, damit ein Austausch in der richtigen Reihenfolge lesbar ist.</p>
+    <h2>Capture</h2>
+    <p class="hint">Records <b>every</b> frame on the bus, including traffic between
+      controllers themselves. Frames sent by this gateway are tagged
+      <span class="mono">TX</span> so exchanges remain readable in order.</p>
     <div class="row">
-      <label><span>Ringgröße (Frames)</span>
+      <label><span>Ring Size (frames)</span>
         <input type="number" id="tr-frames" value="65536" min="1024" max="262144" step="1024"></label>
-      <label><span>CAN-ID von</span><input type="text" id="tr-lo" class="mono" value="0x000"></label>
-      <label><span>bis</span><input type="text" id="tr-hi" class="mono" value="0x7FF"></label>
-      <button class="btn" id="tr-start" style="flex:0 0 auto">Aufzeichnen</button>
-      <button class="btn sec" id="tr-stop" style="flex:0 0 auto" disabled>Stoppen</button>
+      <label><span>CAN ID from</span><input type="text" id="tr-lo" class="mono" value="0x000"></label>
+      <label><span>to</span><input type="text" id="tr-hi" class="mono" value="0x7FF"></label>
+      <button class="btn" id="tr-start" style="flex:0 0 auto">Record</button>
+      <button class="btn sec" id="tr-stop" style="flex:0 0 auto" disabled>Stop</button>
     </div>
     <div class="warnbox" style="margin-top:12px">
-      <b>Wenn weder Zeitpunkt noch Kennung bekannt sind</b> — etwa bei einem
-      Gerät, das vom Viessmann-Backend gesteuert wird — nimm
-      <b>„Abweichung vom Normalzustand"</b>. Das Gerät lernt erst, welche
-      CAN-IDs auf diesem Bus vorkommen und welche Bytes sich dabei überhaupt
-      verändern. Danach löst es aus, sobald eine <b>neue ID</b> auftaucht oder
-      ein Byte kippt, das die ganze Lernphase über konstant war.
+      <b>If neither time nor ID is known</b> — e.g. for backend-controlled commands —
+      choose <b>"Deviation from baseline"</b>. The device first learns which CAN IDs
+      appear and which bytes ever change, then triggers as soon as a <b>new ID</b>
+      appears or a previously constant byte flips.
       <br><br>
-      Das findet auch Kommandos, die gar keine UDS-Schreibzugriffe sind,
-      sondern nur ein geänderter Wert in einer zyklischen Nachricht. In jedem
-      Fall kommt eine MQTT-Nachricht auf <span class="mono">&lt;basis&gt;/trace</span>.
+      This also catches non-UDS commands sent as changed values in cyclic frames.
+      Triggers publish an MQTT message to <span class="mono">&lt;base&gt;/trace</span>.
     </div>
     <div class="row">
-      <label style="flex:0 0 auto"><span>Auslöser</span>
+      <label style="flex:0 0 auto"><span>Trigger</span>
         <select id="tr-trigger" style="width:280px">
-          <option value="none">kein — bis Stoppen aufzeichnen</option>
-          <option value="write">beim ersten Schreibzugriff einfrieren</option>
-          <option value="novel" selected>Abweichung vom Normalzustand</option>
-          <option value="control">Steuerpunkt ändert sich (2188/2225/2226/2239)</option>
+          <option value="none">none — record until stopped</option>
+          <option value="write">freeze on first write access</option>
+          <option value="novel" selected>Deviation from baseline</option>
+          <option value="control">Control point changes (2188/2225/2226/2239)</option>
         </select>
       </label>
-      <label style="flex:0 0 auto"><span>Lernphase</span>
+      <label style="flex:0 0 auto"><span>Learn Phase</span>
         <input type="number" id="tr-learn" value="600" min="30" max="7200" step="30"
                style="width:110px"></label>
-      <label style="flex:0 0 auto"><span>danach noch aufzeichnen</span>
+      <label style="flex:0 0 auto"><span>Post-Trigger Frames</span>
         <input type="number" id="tr-post" value="2000" min="0" max="60000" step="500"
                style="width:120px"></label>
-      <span class="small muted" style="align-self:center">Frames — damit auch die
-        Antwort auf den Schreibzugriff im Mitschnitt landet.</span>
+      <span class="small muted" style="align-self:center">frames — so replies to a
+        write request are included in the capture.</span>
     </div>
     <div class="row">
       <label style="flex:0 0 auto"><span>&nbsp;</span>
         <label class="small" style="margin:0"><input type="checkbox" id="tr-own" checked>
-          eigenen Verkehr verwerfen</label>
+          exclude own traffic</label>
       </label>
-      <span class="small muted" style="align-self:center">Lässt weg, was dieses
-        Gerät selbst anstößt — die eigenen Anfragen <i>und</i> die Antworten
-        darauf. Sonst besteht der Mitschnitt überwiegend aus dem eigenen
-        Abfragezyklus, und die Lernphase hält ihn für normalen Busverkehr.</span>
+      <span class="small muted" style="align-self:center">Omits this gateway's own
+        requests <i>and</i> their replies so the capture is not dominated by your own
+        polling cycle.</span>
     </div>
     <div class="grid" style="margin-top:14px">
-      <div class="kv"><div class="k">Status</div><div class="v" id="tr-state">–</div></div>
-      <div class="kv"><div class="k">Aufgezeichnet</div><div class="v" id="tr-count">–</div></div>
-      <div class="kv"><div class="k">Überschrieben</div><div class="v" id="tr-drop">–</div></div>
-      <div class="kv"><div class="k">Dauer</div><div class="v" id="tr-time">–</div></div>
-      <div class="kv"><div class="k">Rate / Reichweite</div><div class="v small" id="tr-span">–</div></div>
-      <div class="kv"><div class="k">Auslöser</div><div class="v" id="tr-trig-state">–</div></div>
-      <div class="kv"><div class="k">Eigene verworfen</div><div class="v" id="tr-own-skipped">–</div></div>
+      <div class="kv"><div class="k">State</div><div class="v" id="tr-state">–</div></div>
+      <div class="kv"><div class="k">Recorded</div><div class="v" id="tr-count">–</div></div>
+      <div class="kv"><div class="k">Overwritten</div><div class="v" id="tr-drop">–</div></div>
+      <div class="kv"><div class="k">Duration</div><div class="v" id="tr-time">–</div></div>
+      <div class="kv"><div class="k">Rate / Span</div><div class="v small" id="tr-span">–</div></div>
+      <div class="kv"><div class="k">Trigger</div><div class="v" id="tr-trig-state">–</div></div>
+      <div class="kv"><div class="k">Own Excluded</div><div class="v" id="tr-own-skipped">–</div></div>
     </div>
     <div class="row" style="margin-top:14px">
-      <button class="btn sec" id="tr-load" style="flex:0 0 auto">Auswerten</button>
-      <button class="btn sec" id="tr-dl" style="flex:0 0 auto">Als candump herunterladen</button>
+      <button class="btn sec" id="tr-load" style="flex:0 0 auto">Analyze</button>
+      <button class="btn sec" id="tr-dl" style="flex:0 0 auto">Download as candump</button>
       <label style="flex:0 0 auto"><span>&nbsp;</span>
         <label class="small" style="margin:0"><input type="checkbox" id="tr-writes">
-          nur Steuerbefehle</label>
+          control writes only</label>
       </label>
       <label style="flex:0 0 auto"><span>&nbsp;</span>
         <label class="small" style="margin:0"><input type="checkbox" id="tr-changes" checked>
-          nur Wertänderungen</label>
+          value changes only</label>
       </label>
     </div>
-    <p class="small muted" style="margin:10px 0 0">Der Download ist
-      <span class="mono">candump</span>-Format — lesbar für
-      <span class="mono">canplayer</span>, Wireshark und open3es
+    <p class="small muted" style="margin:10px 0 0">Downloads in
+      <span class="mono">candump</span> format — compatible with
+      <span class="mono">canplayer</span>, Wireshark, and open3e's
       <span class="mono">candump2msgbus.py</span>.</p>
   </div>
   <div class="card">
-    <h2>ID-Übersicht</h2>
-    <p class="hint">Welche CAN-IDs dieser Bus führt, wie oft, und welche Bytes
-      sich überhaupt verändern. <b>Konstante Bytes</b> sind die interessanten:
-      kippt eines davon, ist etwas passiert. Diese Karte ist auch ohne Auslöser
-      nützlich — sie ist die Landkarte des Busses.</p>
+    <h2>ID Overview</h2>
+    <p class="hint">Shows which CAN IDs appear on this bus, their rate, and which
+      bytes ever change. <b>Constant bytes</b> (C) are the interesting ones: if one
+      flips, something happened.</p>
     <div class="row">
-      <button class="btn sec" id="tr-ids" style="flex:0 0 auto">ID-Übersicht laden</button>
+      <button class="btn sec" id="tr-ids" style="flex:0 0 auto">Load ID Overview</button>
     </div>
     <div class="tablewrap" style="margin-top:12px">
       <table id="tr-idtable">
         <thead><tr>
-          <th>CAN-ID</th><th class="num">Frames</th><th class="num">pro Sekunde</th>
-          <th>Bytes 0–7 (K = konstant)</th><th>zuletzt</th>
+          <th>CAN ID</th><th class="num">Frames</th><th class="num">per Second</th>
+          <th>Bytes 0–7 (C = constant)</th><th>Last</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -562,17 +526,15 @@
   </div>
 
   <div class="card">
-    <h2>Erkannte UDS-Zugriffe</h2>
-    <p class="hint">Aus den Frames wieder zusammengesetzt. Der Bus wiederholt
-      dieselben Werte im Sekundentakt; <b>nur Wertänderungen</b> blendet die
-      Wiederholungen aus und zeigt je Datenpunkt nur die Momente, in denen sich
-      etwas bewegt hat — mit altem und neuem Wert. Hervorgehoben sind die
-      <b>Steuerbefehle</b>, die der Backend-Gateway in den Speicher schreibt.</p>
+    <h2>Detected UDS Exchanges</h2>
+    <p class="hint">Reassembled from recorded frames. Enable <b>value changes only</b>
+      to hide repeated identical values and highlight actual transitions and
+      <b>control commands</b>.</p>
     <div class="tablewrap">
       <table id="tr-table">
         <thead><tr>
-          <th class="num">Zeit</th><th>ECU</th><th>Richtung</th><th>Dienst</th>
-          <th class="num">DID</th><th>Name</th><th>Daten</th>
+          <th class="num">Time</th><th>ECU</th><th>Direction</th><th>Service</th>
+          <th class="num">DID</th><th>Name</th><th>Data</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -583,105 +545,96 @@
 
 <section id="tab-settings">
   <nav class="subnav" id="set-nav">
-    <button data-sub="link" class="active">Anbindung</button>
+    <button data-sub="link" class="active">Connectivity</button>
     <button data-sub="evcc">evcc</button>
     <button data-sub="bus">Bus</button>
-    <button data-sub="device">Gerät</button>
-    <button data-sub="maint">Wartung</button>
+    <button data-sub="device">Device</button>
+    <button data-sub="maint">Maintenance</button>
   </nav>
 
   <div class="subpanel active" id="sub-link">
   <div class="card">
     <h2>MQTT</h2>
-    <label class="small"><input type="checkbox" id="mq-enabled"> MQTT aktivieren</label>
+    <label class="small"><input type="checkbox" id="mq-enabled"> Enable MQTT</label>
     <div class="row">
       <label><span>Broker</span><input type="text" id="mq-host" placeholder="192.168.1.10"></label>
       <label style="flex:0 0 110px"><span>Port</span><input type="number" id="mq-port" value="1883"></label>
     </div>
     <div class="row">
-      <label><span>Benutzer</span><input type="text" id="mq-user" autocomplete="off"></label>
-      <label><span>Passwort</span><input type="password" id="mq-pass" autocomplete="off" placeholder="unverändert"></label>
+      <label><span>Username</span><input type="text" id="mq-user" autocomplete="off"></label>
+      <label><span>Password</span><input type="password" id="mq-pass" autocomplete="off" placeholder="unchanged"></label>
     </div>
     <div class="row">
-      <label><span>Basis-Topic</span><input type="text" id="mq-base" value="open3e"></label>
-      <label><span>Formatstring</span><input type="text" id="mq-format" value="{didName}"></label>
+      <label><span>Base Topic</span><input type="text" id="mq-base" value="open3e"></label>
+      <label><span>Format String</span><input type="text" id="mq-format" value="{didName}"></label>
     </div>
     <p class="small muted" style="margin:-4px 0 12px">
-      Platzhalter wie bei open3e: <span class="mono">{didName}</span>,
+      Placeholders as in open3e: <span class="mono">{didName}</span>,
       <span class="mono">{didNumber}</span>, <span class="mono">{ecuAddr}</span>,
-      <span class="mono">{device}</span>, auch <span class="mono">{ecuAddr:03X}</span>
-      und <span class="mono">{didNumber:04d}</span>.
+      <span class="mono">{device}</span>, also <span class="mono">{ecuAddr:03X}</span>
+      and <span class="mono">{didNumber:04d}</span>.
     </p>
-    <label><span>Kommando-Topic</span><input type="text" id="mq-cmnd" value="open3e/cmnd"></label>
+    <label><span>Command Topic</span><input type="text" id="mq-cmnd" value="open3e/cmnd"></label>
   </div>
   <div class="card">
     <h2>Home Assistant</h2>
-    <label class="small"><input type="checkbox" id="ha-on"> Auto-Discovery senden</label>
-    <label><span>Discovery-Prefix</span><input type="text" id="ha-prefix" value="homeassistant"></label>
-    <p class="hint" style="margin:0">Beim Abschalten werden die bereits gesendeten
-      Discovery-Topics gelöscht, damit keine verwaisten Entitäten zurückbleiben.</p>
-    <label class="small"><input type="checkbox" id="ha-per-ecu"> Ein Gerät je Steuergerät
-      (Wärmepumpe, Außeneinheit, Vitocharge …)</label>
-    <p class="hint" style="margin:0">Benannt nach dem Namen im Reiter System, sonst nach
-      der Rolle. Entitäten, Verlauf und Statistik bleiben erhalten; Geräte-Automationen
-      und Bereiche des bisherigen Geräts müssen neu zugeordnet werden.</p>
+    <label class="small"><input type="checkbox" id="ha-on"> Publish Auto-Discovery</label>
+    <label><span>Discovery Prefix</span><input type="text" id="ha-prefix" value="homeassistant"></label>
+    <p class="hint" style="margin:0">Disabling this clears previously published
+      discovery topics so no orphaned entities remain.</p>
+    <label class="small"><input type="checkbox" id="ha-per-ecu"> One device per ECU
+      (Heat Pump, Outdoor Unit, Vitocharge …)</label>
+    <p class="hint" style="margin:0">Named after the name in the System tab, otherwise
+      by role. Entities, history, and statistics are preserved; device automations
+      and areas need to be reassigned.</p>
   </div>
 
   <div class="card" id="card-wg">
     <h2>WireGuard</h2>
-    <p class="hint">Baut einen Tunnel zu einem WireGuard-Server auf. Liegen
-      MQTT-Broker und der fernwartende Client im <b>Tunnel-Subnetz</b>, reicht
-      die Netzmaske (z.&nbsp;B. <span class="mono">10.6.0.2/24</span> mit
-      Client <span class="mono">10.6.0.1</span>): Weboberfläche, OTA und MQTT
-      laufen über den Tunnel, ohne dass das übrige Netz des Geräts umgeleitet
-      wird. Die <b>Standardroute</b> ist nur nötig, wenn der Client in einem
-      anderen Netz hinter dem Server liegt (etwa
-      <span class="mono">192.168.1.x</span>) oder das Gerät beliebige entfernte
-      Ziele erreichen soll. In beiden Fällen bleibt das lokale WLAN direkt
-      erreichbar; ein Tunnelausfall sperrt das Gerät nicht aus.
-      Endpunkt-Hostnamen werden noch über das WLAN-DNS aufgelöst — im Zweifel
-      eine IP eintragen.</p>
-    <label class="small"><input type="checkbox" id="wg-enabled"> WireGuard aktivieren</label>
+    <p class="hint">Establishes a tunnel to a WireGuard server. If the MQTT broker
+      and remote client reside in the <b>tunnel subnet</b> (e.g.
+      <span class="mono">10.6.0.2/24</span> with peer <span class="mono">10.6.0.1</span>),
+      web UI, OTA, and MQTT run over the tunnel without rerouting the local LAN.
+      The <b>default route</b> is only needed when reaching another subnet behind the
+      server. Local LAN access remains directly reachable if the tunnel drops.</p>
+    <label class="small"><input type="checkbox" id="wg-enabled"> Enable WireGuard</label>
     <div class="row">
-      <label><span>Endpunkt (Host oder IP)</span><input type="text" id="wg-endpoint" placeholder="wg.example.net"></label>
+      <label><span>Endpoint (host or IP)</span><input type="text" id="wg-endpoint" placeholder="wg.example.net"></label>
       <label style="flex:0 0 110px"><span>Port</span><input type="number" id="wg-port" value="51820" min="1" max="65535"></label>
     </div>
     <div class="row">
-      <label><span>Tunnel-Adresse</span><input type="text" id="wg-address" placeholder="10.6.0.2"></label>
-      <label><span>Netzmaske</span><input type="text" id="wg-netmask" value="255.255.255.0"></label>
+      <label><span>Tunnel Address</span><input type="text" id="wg-address" placeholder="10.6.0.2"></label>
+      <label><span>Netmask</span><input type="text" id="wg-netmask" value="255.255.255.0"></label>
       <label style="flex:0 0 130px"><span>Keepalive (s)</span><input type="number" id="wg-keepalive" value="25" min="0" max="65535"></label>
     </div>
     <div class="row">
-      <label><span>Privater Schlüssel</span><input type="password" id="wg-priv" autocomplete="off" placeholder="unverändert"></label>
-      <label><span>Öffentlicher Schlüssel der Gegenstelle</span><input type="text" id="wg-pub" autocomplete="off"></label>
+      <label><span>Private Key</span><input type="password" id="wg-priv" autocomplete="off" placeholder="unchanged"></label>
+      <label><span>Peer Public Key</span><input type="text" id="wg-pub" autocomplete="off"></label>
     </div>
-    <label><span>Öffentlicher Schlüssel dieses Geräts (für die Gegenstelle)</span>
-      <input type="text" id="wg-self" readonly placeholder="wird aus dem privaten Schlüssel berechnet"></label>
-    <label><span>Preshared Key (optional)</span><input type="password" id="wg-psk" autocomplete="off" placeholder="unverändert"></label>
+    <label><span>Device Public Key (for the peer)</span>
+      <input type="text" id="wg-self" readonly placeholder="derived from private key"></label>
+    <label><span>Preshared Key (optional)</span><input type="password" id="wg-psk" autocomplete="off" placeholder="unchanged"></label>
     <label class="small" style="margin-top:10px"><input type="checkbox" id="wg-default">
-      Standardroute: alles außerhalb des lokalen WLANs über den Tunnel senden
-      (nur für Clients außerhalb des Tunnel-Subnetzes nötig)</label>
-    <p class="hint" style="margin:8px 0 0">Die Schlüssel stehen im Klartext im NVS
-      und in einer Sicherung. Die Gegenstelle braucht die Tunnel-Adresse dieses
-      Geräts als <span class="mono">AllowedIPs</span>; auf dem Gerät ist
-      <span class="mono">0.0.0.0/0</span> als erlaubte Quelle eingetragen. Für
-      den Fernzugriff im Browser die Tunnel-Adresse verwenden, nicht
-      <span class="mono">open3e.local</span>. Zustand:
+      Default route: send traffic outside the local LAN through the tunnel
+      (only needed for clients outside the tunnel subnet)</label>
+    <p class="hint" style="margin:8px 0 0">Keys are stored in plaintext in NVS and
+      backups. The peer needs this device's tunnel address in <span class="mono">AllowedIPs</span>;
+      this device allows <span class="mono">0.0.0.0/0</span>. For remote browser access,
+      use the tunnel IP rather than <span class="mono">open3e.local</span>. State:
       <span class="mono" id="wg-state">–</span></p>
   </div>
 
   <div class="card" id="card-knx">
     <h2>KNX</h2>
-    <p class="hint">Schickt beim Schalten eines Kontakteingangs ein 1-Bit-Telegramm
-      (DPT 1.001) auf eine Gruppenadresse — geschlossen sendet 1, offen sendet 0.
-      Die Adresse trägst du unter <i>Gerät → Kontakteingänge</i> ein. Unabhängig von MQTT
-      und Home Assistant: die Klingel funktioniert auch, wenn der Broker steht.</p>
-    <label class="small"><input type="checkbox" id="knx-on"> KNX aktivieren</label>
+    <p class="hint">Sends a 1-bit telegram (DPT 1.001) to a group address when a
+      contact input switches — closed sends 1, open sends 0. Configure addresses under
+      <i>Device → Contact Inputs &amp; Outputs</i>. Independent of MQTT and Home Assistant.</p>
+    <label class="small"><input type="checkbox" id="knx-on"> Enable KNX</label>
     <div class="row">
-      <label style="flex:0 0 220px"><span>Betriebsart</span>
+      <label style="flex:0 0 220px"><span>Mode</span>
         <select id="knx-mode">
-          <option value="tunnelling">Tunnelling (IP-Interface)</option>
-          <option value="routing">Routing (Multicast)</option>
+          <option value="tunnelling">Tunnelling (IP interface)</option>
+          <option value="routing">Routing (multicast)</option>
         </select>
       </label>
       <label><span>Gateway</span><input type="text" id="knx-gw" placeholder="192.168.1.10"></label>
@@ -689,17 +642,13 @@
         <input type="number" id="knx-port" value="3671"></label>
     </div>
     <div class="row">
-      <label style="flex:0 0 220px"><span>Eigene Adresse (nur Routing)</span>
+      <label style="flex:0 0 220px"><span>Individual Address (routing only)</span>
         <input type="text" id="knx-src" placeholder="1.1.250"></label>
-      <label><span>Zustand</span><div class="v mono" id="knx-state">–</div></label>
+      <label><span>State</span><div class="v mono" id="knx-state">–</div></label>
     </div>
-    <p class="small muted" style="margin:-4px 0 12px"><b>Tunnelling</b> kann jedes
-      IP-Interface, hält aber eine Verbindung offen und belegt einen der wenigen
-      Tunnel-Kanäle des Gateways. <b>Routing</b> ist zustandslos und für ein
-      seltenes Ereignis wie eine Klingel besser geeignet, setzt aber einen
-      IP-Router voraus, der Telegramme wirklich weiterleitet — ein Interface tut
-      das meist nicht, auch wenn es den Dienst meldet. Bei Routing braucht das
-      Gerät eine eigene physikalische Adresse, die sonst niemand benutzt.</p>
+    <p class="small muted" style="margin:-4px 0 12px"><b>Tunnelling</b> works with any
+      KNX/IP interface and keeps a connection open. <b>Routing</b> is stateless but
+      requires a KNX/IP router and a unique physical address.</p>
   </div>
 
   </div>
@@ -707,259 +656,234 @@
   <div class="subpanel" id="sub-evcc">
   <div class="card">
     <h2>evcc</h2>
-    <p class="hint">evcc kann die Werte dieses Gateways über sein MQTT-Plugin lesen
-      <b>und den Speicher steuern</b> — dafür braucht es kein EEBUS. Der Block unten
-      ist aus der tatsächlichen Datenpunkt-Auswahl dieses Geräts erzeugt, nicht aus
-      einer Vorlage: Topics, Feldnamen und Zeitfenster stimmen also mit dem überein,
-      was die Firmware wirklich veröffentlicht.</p>
+    <p class="hint">evcc can read this gateway's values via its MQTT plugin
+      <b>and control battery storage</b> without EEBUS. The block below is generated
+      from this device's actual datapoint selection so topics, field names, and
+      timeouts match what the firmware actually publishes.</p>
     <div class="grid" id="evcc-status"></div>
     <p class="hint" id="evcc-missing" hidden></p>
-    <p class="hint" id="evcc-control" hidden>Für die <b>Steuerung</b> braucht evcc
-      Leistung <i>und</i> Ladestand des Speichers. Fehlt einer von beiden, wird nur
-      gelesen.</p>
+    <p class="hint" id="evcc-control" hidden>For <b>control</b>, evcc requires both
+      battery power <i>and</i> state of charge. If either is missing, it stays read-only.</p>
     <div class="warnbox">
-      Die Steuerung setzt <b>Schreiben freigeben</b> voraus, und der Speicher-ECU muss
-      unter <i>Aus dem Netz laden</i> eingetragen sein — sonst weiß das Gateway nicht,
-      an welches Gerät der Befehl geht.
+      Control requires <b>Enable Write Access</b>, and the storage ECU must be
+      configured under <i>Charge from Grid</i> on the Debug tab.
     </div>
     <pre class="mono" id="evcc-yaml" style="max-height:420px;overflow:auto;white-space:pre;
       background:var(--bg2,#00000010);padding:12px;border-radius:6px;font-size:12px">–</pre>
     <div class="row">
-      <button class="btn" id="evcc-copy" style="flex:0 0 auto">In die Ablage kopieren</button>
+      <button class="btn" id="evcc-copy" style="flex:0 0 auto">Copy to Clipboard</button>
     </div>
   </div>
   </div>
 
   <div class="subpanel" id="sub-bus">
   <div class="card">
-    <h2>Schreibzugriff</h2>
+    <h2>Write Access</h2>
     <div class="warnbox">
-      <b>Schreiben auf den CAN-Bus</b> ist standardmäßig deaktiviert. Schreibbar sind
-      ohnehin nur Datenpunkte, die die open3e-Datenbank als <span class="mono">rw</span>
-      führt. Falsche Werte können die Heizung in einen unerwünschten Zustand bringen.
+      <b>Writing to the CAN bus</b> is disabled by default. Even when enabled, only
+      datapoints marked <span class="mono">rw</span> in the open3e database are writable.
+      Invalid values can put the heating system into an unwanted state.
     </div>
-    <label class="small"><input type="checkbox" id="sys-write"> Schreiben freigeben</label>
+    <label class="small"><input type="checkbox" id="sys-write"> Enable Write Access</label>
     <div class="warnbox">
-      <b>Rohes Schreiben</b> geht zusätzlich an der Datenbank vorbei: keine
-      <span class="mono">rw</span>-Prüfung, keine Kodierung, auch auf Datenpunkte,
-      die diese Firmware gar nicht kennt. Nur einschalten, wenn eine externe
-      Integration (etwa ioBroker.e3oncan) über
-      <span class="mono">/api/rawwrite</span> schreiben soll.
+      <b>Raw writes</b> bypass database <span class="mono">rw</span> checks and
+      encoding, including unknown datapoints. Only enable if an external integration
+      (such as ioBroker.e3oncan) needs to write via <span class="mono">/api/rawwrite</span>.
     </div>
-    <label class="small"><input type="checkbox" id="sys-rawwrite"> Rohes Schreiben freigeben (<span class="mono">/api/rawwrite</span>)</label>
-    <label><span>Rohe CAN-IDs an MQTT weiterreichen</span>
-      <input type="text" id="sys-rawids" placeholder="leer = aus, z. B. 0x451,0x250"></label>
-    <p class="small muted" style="margin:-4px 0 12px">Passiv. Jeder Frame dieser
-      IDs geht unverändert nach <span class="mono">&lt;Basis&gt;/raw/&lt;id&gt;</span>,
-      unabhängig von Datenpunkt-Auswahl und Auto-Discovery — für Software, die
-      selbst dekodiert. Höchstens 32 IDs.<br>Zustand:
+    <label class="small"><input type="checkbox" id="sys-rawwrite"> Enable raw writes (<span class="mono">/api/rawwrite</span>)</label>
+    <label><span>Forward raw CAN IDs to MQTT</span>
+      <input type="text" id="sys-rawids" placeholder="empty = off, e.g. 0x451,0x250"></label>
+    <p class="small muted" style="margin:-4px 0 12px">Passive. Every frame matching
+      these IDs is forwarded verbatim to <span class="mono">&lt;base&gt;/raw/&lt;id&gt;</span>.
+      Maximum 32 IDs.<br>State:
       <span class="mono" id="sys-rawstate">–</span></p>
   </div>
   <div class="card">
-    <h2>Passiver Empfang</h2>
-    <label class="small"><input type="checkbox" id="sys-guard"> Abfragen anhalten, wenn ein anderes Gerät Steuergeräte programmiert</label>
-    <p class="small muted" style="margin:-4px 0 12px" id="guard-note">Standardmäßig an. Bei
-      Inbetriebnahme und Software-Update überträgt die Regelung selbst Daten an
-      die Steuergeräte; eine Abfrage mittendrin kann das stören. Sieht das
-      Gerät solchen Verkehr, sendet es nichts mehr, bis der Bus zehn Minuten
-      frei davon war. Den Stecker vorher zu ziehen bleibt der sichere Weg.</p>
-    <label class="small"><input type="checkbox" id="sys-em380"> E380-Energiezähler mitlesen (passiv)</label>
-    <p class="small muted" style="margin:-4px 0 12px">Standardmäßig aus. Ohne
-      angeschlossenen Zähler bringt es nichts und läuft nur im Empfangs-Interrupt mit.</p>
+    <h2>Passive Monitoring</h2>
+    <label class="small"><input type="checkbox" id="sys-guard"> Pause polling while another device is programming controllers</label>
+    <p class="small muted" style="margin:-4px 0 12px" id="guard-note">On by default.
+      During commissioning or firmware updates, polling can interfere. When programming
+      traffic is detected, the gateway stays silent until the bus has been clear for
+      10 minutes.</p>
+    <label class="small"><input type="checkbox" id="sys-em380"> Monitor E380 energy meter (passive)</label>
+    <p class="small muted" style="margin:-4px 0 12px">Off by default. Leave disabled
+      unless an E380 meter is present on the bus.</p>
   </div>
   </div>
 
   <div class="subpanel" id="sub-device">
   <div class="card" id="card-contacts">
-    <h2>Kontakteingänge und Schaltausgänge</h2>
-    <p class="hint">Der SH1.0-Stecker führt GND, 3V3, GPIO1 und GPIO2 heraus. Beide
-      Pins sind sonst unbenutzt. Als <b>Eingang</b> lesen sie einen Schalter —
-      Klingel, Türkontakt, Schwimmerschalter, Störmeldekontakt — und melden ihn
-      als <span class="mono">&lt;Basis&gt;/contact/&lt;name&gt;</span>, in Home
-      Assistant ein binärer Sensor. Als <b>Ausgang</b> schalten sie ein
-      Relaismodul, etwa für die SG-Ready-Klemmen der Wärmepumpe: Zustand auf
-      <span class="mono">&lt;Basis&gt;/output/&lt;name&gt;</span>, Befehl
-      <span class="mono">ON</span>/<span class="mono">OFF</span> auf
-      <span class="mono">…/set</span>, in Home Assistant ein Schalter. Ein Ausgang
-      ist nach jedem Neustart aus.</p>
+    <h2>Contact Inputs &amp; Switch Outputs</h2>
+    <p class="hint">Mapped to digital inputs DI1 (GPIO4) and DI2 (GPIO5).
+      As an <b>input</b>, they report to <span class="mono">&lt;base&gt;/contact/&lt;name&gt;</span>
+      (binary sensor in Home Assistant). As an <b>output</b>, they report to
+      <span class="mono">&lt;base&gt;/output/&lt;name&gt;</span> with
+      <span class="mono">ON</span>/<span class="mono">OFF</span> commands on
+      <span class="mono">…/set</span>. Outputs start OFF after every reboot.</p>
     <div class="warnbox">
-      <b>Nur potentialfreie Kontakte, nur Relaismodule mit Treiber.</b> An den
-      Pins dürfen höchstens 3,3&nbsp;V anliegen, und sie liefern nur wenige
-      Milliampere. Eine Klingel läuft mit 8–12&nbsp;V Wechselspannung und
-      zerstört den ESP32, wenn sie direkt angeklemmt wird — dazwischen gehört
-      ein Optokoppler oder ein Relais. Ein Relais ohne Transistorstufe lässt
-      sich nicht direkt treiben.
+      <b>Use dry contacts / isolated inputs only.</b> Observe electrical ratings
+      of your board terminals before wiring external signals.
     </div>
   <div class="row" style="align-items:flex-end">
-      <label style="flex:0 0 auto"><span>GPIO1</span>
-        <label class="small" style="margin:0"><input type="checkbox" id="ct0-on"> aktiv</label>
+      <label style="flex:0 0 auto"><span>DI1 (GPIO4)</span>
+        <label class="small" style="margin:0"><input type="checkbox" id="ct0-on"> active</label>
       </label>
-      <label style="flex:0 0 120px"><span>Betriebsart</span>
+      <label style="flex:0 0 120px"><span>Mode</span>
         <select id="ct0-mode">
-          <option value="input">Eingang</option>
-          <option value="output">Ausgang</option>
+          <option value="input">Input</option>
+          <option value="output">Output</option>
         </select>
       </label>
-      <label><span>Name</span><input type="text" id="ct0-name" placeholder="Eingang 1" maxlength="31"></label>
-      <label style="flex:0 0 170px" class="ct-in"><span>Art</span>
+      <label><span>Name</span><input type="text" id="ct0-name" placeholder="Input 1" maxlength="31"></label>
+      <label style="flex:0 0 170px" class="ct-in"><span>Class</span>
         <select id="ct0-class">
-          <option value="">– keine –</option>
-          <option value="sound">Klingel</option>
-          <option value="door">Tür</option>
-          <option value="garage_door">Garagentor</option>
-          <option value="window">Fenster</option>
-          <option value="motion">Bewegung</option>
-          <option value="occupancy">Anwesenheit</option>
-          <option value="moisture">Wasser</option>
-          <option value="smoke">Rauch</option>
-          <option value="problem">Störung</option>
-          <option value="running">Läuft</option>
+          <option value="">– none –</option>
+          <option value="sound">Sound / Doorbell</option>
+          <option value="door">Door</option>
+          <option value="garage_door">Garage Door</option>
+          <option value="window">Window</option>
+          <option value="motion">Motion</option>
+          <option value="occupancy">Occupancy</option>
+          <option value="moisture">Moisture</option>
+          <option value="smoke">Smoke</option>
+          <option value="problem">Problem</option>
+          <option value="running">Running</option>
         </select>
       </label>
-      <label style="flex:0 0 190px" class="ct-in"><span>Kontakt gegen</span>
+      <label style="flex:0 0 190px" class="ct-in"><span>Contact Wired To</span>
         <select id="ct0-wire">
           <option value="gnd">GND (Pull-up)</option>
           <option value="3v3">3V3 (Pull-down)</option>
         </select>
       </label>
-      <label style="flex:0 0 130px" class="ct-in"><span>Abfallzeit (ms)</span>
+      <label style="flex:0 0 130px" class="ct-in"><span>Release Delay (ms)</span>
         <input type="number" id="ct0-rel" min="20" max="5000" step="10" value="150"></label>
-      <label style="flex:0 0 190px" class="ct-out" hidden><span>Ein bedeutet</span>
+      <label style="flex:0 0 190px" class="ct-out" hidden><span>ON Means</span>
         <select id="ct0-alow">
-          <option value="high">Pin auf 3V3 (High)</option>
-          <option value="low">Pin auf GND (Low)</option>
+          <option value="high">Pin High (3V3)</option>
+          <option value="low">Pin Low (GND)</option>
         </select>
       </label>
-      <label style="flex:0 0 130px"><span>KNX-Adresse</span>
+      <label style="flex:0 0 130px"><span>KNX Address</span>
         <input type="text" id="ct0-ga" placeholder="1/2/3" maxlength="15"></label>
     </div>
-    <p class="small muted" style="margin:-2px 0 14px">Zustand:
+    <p class="small muted" style="margin:-2px 0 14px">State:
       <span class="mono" id="ct0-state">–</span>
       <button type="button" class="ct-out" id="ct0-toggle" hidden
-        style="margin-left:10px">Einschalten</button></p>
+        style="margin-left:10px">Turn On</button></p>
   <div class="row" style="align-items:flex-end">
-      <label style="flex:0 0 auto"><span>GPIO2</span>
-        <label class="small" style="margin:0"><input type="checkbox" id="ct1-on"> aktiv</label>
+      <label style="flex:0 0 auto"><span>DI2 (GPIO5)</span>
+        <label class="small" style="margin:0"><input type="checkbox" id="ct1-on"> active</label>
       </label>
-      <label style="flex:0 0 120px"><span>Betriebsart</span>
+      <label style="flex:0 0 120px"><span>Mode</span>
         <select id="ct1-mode">
-          <option value="input">Eingang</option>
-          <option value="output">Ausgang</option>
+          <option value="input">Input</option>
+          <option value="output">Output</option>
         </select>
       </label>
-      <label><span>Name</span><input type="text" id="ct1-name" placeholder="Eingang 2" maxlength="31"></label>
-      <label style="flex:0 0 170px" class="ct-in"><span>Art</span>
+      <label><span>Name</span><input type="text" id="ct1-name" placeholder="Input 2" maxlength="31"></label>
+      <label style="flex:0 0 170px" class="ct-in"><span>Class</span>
         <select id="ct1-class">
-          <option value="">– keine –</option>
-          <option value="sound">Klingel</option>
-          <option value="door">Tür</option>
-          <option value="garage_door">Garagentor</option>
-          <option value="window">Fenster</option>
-          <option value="motion">Bewegung</option>
-          <option value="occupancy">Anwesenheit</option>
-          <option value="moisture">Wasser</option>
-          <option value="smoke">Rauch</option>
-          <option value="problem">Störung</option>
-          <option value="running">Läuft</option>
+          <option value="">– none –</option>
+          <option value="sound">Sound / Doorbell</option>
+          <option value="door">Door</option>
+          <option value="garage_door">Garage Door</option>
+          <option value="window">Window</option>
+          <option value="motion">Motion</option>
+          <option value="occupancy">Occupancy</option>
+          <option value="moisture">Moisture</option>
+          <option value="smoke">Smoke</option>
+          <option value="problem">Problem</option>
+          <option value="running">Running</option>
         </select>
       </label>
-      <label style="flex:0 0 190px" class="ct-in"><span>Kontakt gegen</span>
+      <label style="flex:0 0 190px" class="ct-in"><span>Contact Wired To</span>
         <select id="ct1-wire">
           <option value="gnd">GND (Pull-up)</option>
           <option value="3v3">3V3 (Pull-down)</option>
         </select>
       </label>
-      <label style="flex:0 0 130px" class="ct-in"><span>Abfallzeit (ms)</span>
+      <label style="flex:0 0 130px" class="ct-in"><span>Release Delay (ms)</span>
         <input type="number" id="ct1-rel" min="20" max="5000" step="10" value="150"></label>
-      <label style="flex:0 0 190px" class="ct-out" hidden><span>Ein bedeutet</span>
+      <label style="flex:0 0 190px" class="ct-out" hidden><span>ON Means</span>
         <select id="ct1-alow">
-          <option value="high">Pin auf 3V3 (High)</option>
-          <option value="low">Pin auf GND (Low)</option>
+          <option value="high">Pin High (3V3)</option>
+          <option value="low">Pin Low (GND)</option>
         </select>
       </label>
-      <label style="flex:0 0 130px"><span>KNX-Adresse</span>
+      <label style="flex:0 0 130px"><span>KNX Address</span>
         <input type="text" id="ct1-ga" placeholder="1/2/3" maxlength="15"></label>
     </div>
-    <p class="small muted" style="margin:-2px 0 14px">Zustand:
+    <p class="small muted" style="margin:-2px 0 14px">State:
       <span class="mono" id="ct1-state">–</span>
       <button type="button" class="ct-out" id="ct1-toggle" hidden
-        style="margin-left:10px">Einschalten</button></p>
-    <p class="small muted" style="margin:0 0 12px">Die <b>Abfallzeit</b> ist die
-      Ruhe, nach der ein Kontakt wieder als offen gilt. 150&nbsp;ms genügen für
-      einen Taster und überbrücken zugleich die Lücken eines über einen
-      Optokoppler abgegriffenen Wechselspannungssignals. Höher stellen, wenn ein
-      Klingeln als mehrere gezählt wird.</p>
-    <p class="small muted" style="margin:0 0 12px">Bei einem <b>Ausgang</b> gibt
-      <i>Ein bedeutet</i> an, welchen Pegel der Pin im eingeschalteten Zustand
-      hat. Die meisten günstigen Relaismodule schalten bei Low; die
-      KNX-Adresse bekommt bei jedem Schalten den neuen Zustand gemeldet. Die
-      Schaltung bleibt beim Speichern der Einstellungen erhalten, nach einem
-      Neustart ist der Ausgang aus.</p>
+        style="margin-left:10px">Turn On</button></p>
+    <p class="small muted" style="margin:0 0 12px"><b>Release delay</b> is the
+      idle time before a contact is considered open again. 150&nbsp;ms debounces
+      switches and bridges AC optocoupler zero-crossings.</p>
+    <p class="small muted" style="margin:0 0 12px">For an <b>output</b>, <i>ON Means</i>
+      sets the active pin level. The KNX group address receives updates on every
+      toggle.</p>
   </div>
 
   <div class="card" id="card-timing">
-    <h2>CAN-Bit-Timing</h2>
-    <p class="hint">Für Versuche bei Busfehlern. Leer heißt Standard,
-      bei 250 kBit/s sind das 20 Zeitquanten, Abtastung bei 85 % und SJW 3.
-      Gilt beim Speichern sofort, der Controller startet dafür kurz neu. Erst
-      eine Stunde mit einem Wert laufen lassen und die Karte „CAN-Bus"
-      vergleichen, dann den nächsten.</p>
+    <h2>CAN Bit Timing</h2>
+    <p class="hint">For troubleshooting bus errors. Blank uses defaults (at 250 kbps:
+      20 quanta, 85% sample point, SJW 3). Applied immediately on save with a brief
+      controller restart.</p>
     <div class="row">
-      <label><span>Abtastzeitpunkt (%)</span><input type="number" id="can-sp" min="50" max="90" step="0.5" placeholder="Standard (85)"></label>
-      <label><span>SJW (Quanten, 1 bis 4)</span><input type="number" id="can-sjw" min="1" max="4" step="1" placeholder="Standard (3)"></label>
+      <label><span>Sample Point (%)</span><input type="number" id="can-sp" min="50" max="90" step="0.5" placeholder="Default (85)"></label>
+      <label><span>SJW (quanta, 1 to 4)</span><input type="number" id="can-sjw" min="1" max="4" step="1" placeholder="Default (3)"></label>
     </div>
-    <p class="small muted" style="margin:-4px 0 12px">Angewendet:
+    <p class="small muted" style="margin:-4px 0 12px">Applied:
       <span class="mono" id="can-timing-state">–</span></p>
   </div>
   <div class="card">
-    <h2>Zeit</h2>
-    <label><span>Zeitzone (POSIX)</span><input type="text" id="sys-tz"></label>
-    <p class="small muted" style="margin:-4px 0 12px">Wird für die Zeit- und
-      Datums-Codecs gebraucht, die open3e in lokaler Zeit ausgibt.</p>
+    <h2>Time</h2>
+    <label><span>Time Zone (POSIX)</span><input type="text" id="sys-tz"></label>
+    <p class="small muted" style="margin:-4px 0 12px">Used by time and date codecs
+      that open3e outputs in local time.</p>
   </div>
   </div>
 
   <div class="subpanel" id="sub-maint">
   <div class="card" id="card-update">
     <h2>Update</h2>
-    <p class="hint">Firmware, Weboberfläche und Datenpunktdatenbank in einem
-      Schritt. Einstellungen, Datenpunkt-Auswahl, Scan-Ergebnis und
-      Anlagenschema bleiben erhalten. <span id="up-current"></span></p>
+    <p class="hint">Updates firmware, web UI, and datapoint database in one step.
+      Settings, datapoint selection, scan results, and plant profile are preserved.
+      <span id="up-current"></span></p>
     <ol class="steps">
       <li id="up-s1">
-        <b>Sicherung herunterladen</b>
+        <b>Download Backup</b>
         <span class="small" id="up-bk-state"></span>
-        <p class="hint">Pflicht vor jedem Update. Das Gerät trägt die Daten
-          selbst hinüber; die Sicherung ist für den Fall, dass währenddessen
-          der Strom ausfällt. Sie enthält Passwörter, entsprechend
-          aufbewahren.</p>
-        <button class="btn" id="up-backup">Sicherung herunterladen</button>
+        <p class="hint">Required before updating. The device migrates data automatically;
+          the backup is for power-loss recovery. It contains passwords, so store it safely.</p>
+        <button class="btn" id="up-backup">Download Backup</button>
       </li>
       <li id="up-s2" class="locked">
-        <b>Update wählen</b>
+        <b>Choose Update</b>
         <div class="row" style="margin-top:8px">
-          <label style="flex:0 0 auto"><span>Aus dem Netz</span>
+          <label style="flex:0 0 auto"><span>Online</span>
             <select id="up-channel">
-              <option value="release">Stabile Version</option>
-              <option value="dev">Entwicklungsstand</option>
+              <option value="release">Stable Release</option>
+              <option value="dev">Development Build</option>
             </select></label>
-          <button class="btn sec" id="up-check" style="flex:0 0 auto">Nach Update suchen</button>
+          <button class="btn sec" id="up-check" style="flex:0 0 auto">Check for Update</button>
         </div>
-        <p class="small muted" style="margin:6px 0 0">Das Gerät fragt dafür
-          <span class="mono">esp32can.thomas-peterson.de</span> — nur auf diesen
-          Knopfdruck, nie von selbst.</p>
+        <p class="small muted" style="margin:6px 0 0">Note: online check queries upstream
+          (<span class="mono">esp32can.thomas-peterson.de</span>) — for custom builds,
+          upload your own <span class="mono">open3e-update.bin</span> below.</p>
         <div class="row" style="margin-top:10px">
-          <label><span>oder Datei <span class="mono">open3e-update.bin</span></span>
+          <label><span>or file <span class="mono">open3e-update.bin</span></span>
             <input type="file" id="up-file" accept=".bin"></label>
         </div>
         <p class="small" id="up-choice" style="margin:10px 0 0"></p>
       </li>
       <li id="up-s3" class="locked">
-        <b>Einspielen</b>
-        <p class="hint">Dauert zwei bis drei Minuten. <b>In dieser Zeit nicht
-          ausschalten und nicht neu starten</b> — auch dann nicht, wenn die
-          Seite eine Weile nichts anzeigt.</p>
-        <button class="btn" id="up-run" disabled>Update einspielen</button>
+        <b>Install</b>
+        <p class="hint">Takes two to three minutes. <b>Do not power off or restart
+          during this time</b> — even if the page stops responding temporarily.</p>
+        <button class="btn" id="up-run" disabled>Install Update</button>
         <div id="up-progress" hidden style="margin-top:14px">
           <div class="bar"><i id="up-bar" style="width:0"></i></div>
           <p class="small muted" id="up-msg" style="margin:6px 0 0"></p>
@@ -969,177 +893,146 @@
   </div>
 
   <div class="card">
-    <h2>Sichern und wiederherstellen</h2>
-    <p class="hint">Die Sicherung enthält WLAN, MQTT, Systemeinstellungen, die
-      Datenpunkt-Auswahl und wahlweise das Scan-Ergebnis — alles, um ein Gerät
-      in denselben Zustand zu bringen.</p>
+    <h2>Backup &amp; Restore</h2>
+    <p class="hint">The backup contains network, MQTT, system settings, datapoint
+      selection, and optionally the scan results.</p>
     <div class="warnbox">
-      <b>Die Datei enthält Passwörter</b> (WLAN, MQTT, Hotspot) und die
-      WireGuard-Schlüssel. Ohne sie ließe sich das Gerät nach dem
-      Wiederherstellen nicht erreichen, deshalb sind sie drin. Entsprechend
-      aufbewahren.
+      <b>This file contains passwords</b> (MQTT) and WireGuard keys. Store it securely.
     </div>
     <div class="row">
       <label style="flex:0 0 auto"><span>&nbsp;</span>
         <label class="small" style="margin:0"><input type="checkbox" id="exp-scan" checked>
-          Scan-Ergebnis mitsichern</label>
+          Include scan results</label>
       </label>
-      <button class="btn" id="exp-run" style="flex:0 0 auto">Sicherung herunterladen</button>
+      <button class="btn" id="exp-run" style="flex:0 0 auto">Download Backup</button>
     </div>
     <div class="row" style="margin-top:10px">
-      <label><span>Sicherung einspielen</span>
+      <label><span>Restore from backup</span>
         <input type="file" id="imp-file" accept=".json"></label>
-      <button class="btn danger" id="imp-run" style="flex:0 0 auto" disabled>Wiederherstellen</button>
+      <button class="btn danger" id="imp-run" style="flex:0 0 auto" disabled>Restore</button>
     </div>
     <p class="small muted" id="imp-msg" style="margin:10px 0 0"></p>
   </div>
 
   <div class="card">
-    <h2>Zurücksetzen</h2>
-    <p class="hint">Jeder Knopf löscht genau eine Sache. Das WLAN bleibt bei allen
-      erhalten — sonst wäre das Gerät nach dem Zurücksetzen nicht mehr erreichbar.</p>
+    <h2>Reset</h2>
+    <p class="hint">Each button clears a specific part of the configuration while
+      keeping network connectivity intact.</p>
     <div class="row">
-      <button class="btn sec" data-reset="points" style="flex:0 0 auto">Datenpunkt-Auswahl</button>
-      <button class="btn sec" data-reset="scan" style="flex:0 0 auto">Scan-Ergebnis und Auswahl</button>
-      <button class="btn sec" data-reset="mqtt" style="flex:0 0 auto">MQTT-Einstellungen</button>
-      <button class="btn danger" data-reset="all" style="flex:0 0 auto">Alles außer WLAN</button>
-      <button class="btn danger" id="dev-forget" style="flex:0 0 auto">WLAN vergessen</button>
+      <button class="btn sec" data-reset="points" style="flex:0 0 auto">Datapoint Selection</button>
+      <button class="btn sec" data-reset="scan" style="flex:0 0 auto">Scan Results &amp; Selection</button>
+      <button class="btn sec" data-reset="mqtt" style="flex:0 0 auto">MQTT Settings</button>
+      <button class="btn danger" data-reset="all" style="flex:0 0 auto">Factory Reset (Keep Network)</button>
+      <button class="btn danger" id="dev-forget" style="flex:0 0 auto" hidden>Forget Wi-Fi</button>
     </div>
   </div>
   </div>
 
-  <!-- Außerhalb der Bereiche, weil dieser Knopf bereichsübergreifend
-       speichert. Vorher stand er dreimal da: "Eingänge speichern" und "KNX
-       speichern" riefen dieselbe Funktion und schrieben jedes Mal sämtliche
-       Einstellungen -- die Beschriftungen versprachen einen Zuschnitt, den es
-       nie gab. evcc und Wartung haben nichts zu speichern; evcc erzeugt nur
-       Text, Wartung besteht aus Aktionen mit eigenen Knöpfen. -->
   <div class="savebar">
-    <button class="btn" id="set-save">Einstellungen speichern</button>
-    <button class="btn sec" id="dev-restart">Neu starten</button>
-    <span class="small muted">Speichert Anbindung, Bus und Gerät gemeinsam.</span>
+    <button class="btn" id="set-save">Save Settings</button>
+    <button class="btn sec" id="dev-restart">Restart</button>
+    <span class="small muted">Saves Connectivity, Bus, and Device settings together.</span>
   </div>
 </section>
 
 <section id="tab-debug">
   <div class="card">
-    <h2>Datenpunkt lesen</h2>
+    <h2>Read Datapoint</h2>
     <div class="row">
       <label><span>ECU</span><select id="dbg-ecu"></select></label>
       <label><span>DID</span><input type="number" id="dbg-did" value="268"></label>
-      <button class="btn" id="dbg-read" style="flex:0 0 auto">Lesen</button>
+      <button class="btn" id="dbg-read" style="flex:0 0 auto">Read</button>
     </div>
     <pre class="mono" id="dbg-out">–</pre>
   </div>
   <div class="card">
-    <h2>Datenpunkt schreiben</h2>
-    <p class="hint">Geschrieben wird auf <b id="dbg-target">–</b>, also auf die
-      ECU und die DID aus der Karte darüber. Der Wert muss die gleiche
-      JSON-Struktur haben, die das Lesen liefert — erst lesen, dann anpassen.</p>
-    <label><span>Wert (JSON)</span><input type="text" id="dbg-value" class="mono" placeholder='{"Setpoint": 52.0}'></label>
+    <h2>Write Datapoint</h2>
+    <p class="hint">Writes to <b id="dbg-target">–</b> (the ECU and DID selected
+      above). The value must use the same JSON structure returned by reading — read
+      first, then modify.</p>
+    <label><span>Value (JSON)</span><input type="text" id="dbg-value" class="mono" placeholder='{"Setpoint": 52.0}'></label>
     <label class="small" style="margin:0 0 10px"><input type="checkbox" id="dbg-force">
-      auch schreiben, wenn die Datenbank den Punkt als <b>nur lesbar</b> führt</label>
-    <p class="small muted" style="margin:0 0 12px">Das <span class="mono">acc</span>-Feld
-      ist open3es Kenntnisstand, keine Eigenschaft des Geräts — für manche Datenpunkte
-      hat es schlicht niemand versucht. Das Gerät setzt seinen eigenen Zugriffsschutz
-      durch und antwortet auf einen echten Schreibschutz mit einer Ablehnung, der
-      Fehlschlag ist also ungefährlich. Trotzdem: hier gehen Bytes an eine Heizung,
-      deren Bedeutung niemand aufgeschrieben hat.</p>
-    <button class="btn danger" id="dbg-write">Schreiben</button>
+      write even if the database marks this datapoint as <b>read-only</b></label>
+    <p class="small muted" style="margin:0 0 12px">The <span class="mono">acc</span> field
+      reflects open3e's database, not necessarily the ECU's own protection. The ECU
+      rejects protected writes safely, but use caution when writing undocumented values.</p>
+    <button class="btn danger" id="dbg-write">Write</button>
     <p class="small muted" id="dbg-wstate" style="margin:10px 0 0"></p>
   </div>
 
   <div class="card">
-    <h2>Aus dem Netz laden</h2>
-    <p class="hint">Hält den Sollwert am Netzanschluss (DID 2188) gegen die
-      Eigenverbrauchsregelung. Die schreibt alle rund zehn Sekunden eine Null
-      nach; hier wird alle zwei Sekunden dagegengehalten.</p>
-    <p class="hint"><b>Der Sollwert ist der Netzbezug, nicht die Ladeleistung.</b>
-      -2000 heißt „insgesamt 2000 W aus dem Netz ziehen"; davon versorgt die
-      Anlage zuerst das Haus, nur der Rest lädt den Speicher. Bei 1500 W
-      Hausverbrauch kommen so 500 W in der Batterie an. Wer eine bestimmte
-      Ladeleistung will, nimmt die zweite Zeile: dort wird der Netzsollwert
-      alle zehn Sekunden aus Netz- und Speicherleistung (DID 1603 und 1836)
-      nachgeführt.</p>
+    <h2>Charge from Grid</h2>
+    <p class="hint">Holds the grid connection setpoint (DID 2188) against the
+      self-consumption controller by refreshing every two seconds.</p>
+    <p class="hint"><b>The setpoint is grid import power, not battery charge power.</b>
+      -2000 means draw 2000 W total from the grid (house load is supplied first, remainder
+      charges the battery). Use the second row to target a specific battery charge rate.</p>
     <div class="row">
       <label><span>ECU</span><select id="gh-ecu"></select></label>
-      <label><span>Netzbezug (W, negativ = Bezug)</span>
+      <label><span>Grid Power (W, negative = import)</span>
         <input type="number" id="gh-watts" value="-2000" min="-6000" max="6000"
                step="100" style="width:120px"></label>
-      <label><span>Dauer (Minuten)</span>
+      <label><span>Duration (minutes)</span>
         <input type="number" id="gh-min" value="15" min="1" max="60"
                style="width:110px"></label>
-      <button class="btn danger" id="gh-start" style="flex:0 0 auto">Netzbezug halten</button>
-      <button class="btn sec" id="gh-stop" style="flex:0 0 auto">Beenden</button>
+      <button class="btn danger" id="gh-start" style="flex:0 0 auto">Hold Grid Import</button>
+      <button class="btn sec" id="gh-stop" style="flex:0 0 auto">Stop</button>
     </div>
     <div class="row" style="margin-top:8px">
-      <label><span>Speicher laden mit (W)</span>
+      <label><span>Charge Battery At (W)</span>
         <input type="number" id="gh-charge" value="2000" min="100" max="6000"
                step="100" style="width:120px"></label>
-      <button class="btn danger" id="gh-charge-start" style="flex:0 0 auto">Laden</button>
-      <span class="small muted">gleiche ECU und Dauer wie oben; der Netzbezug
-        wird höchstens 6000 W, eingespeist wird nie</span>
+      <button class="btn danger" id="gh-charge-start" style="flex:0 0 auto">Charge</button>
+      <span class="small muted">uses the same ECU and duration above; grid import
+        capped at 6000 W, never exports</span>
     </div>
-    <p class="small muted" style="margin:12px 0 0">Höchstens <b>6000 W</b> und
-      <b>60 Minuten</b> je Anforderung — die Grenzen stecken in der Firmware,
-      nicht in diesem Formular. Es bleibt nichts zurück: läuft die Zeit ab,
-      startet das Gerät neu oder fällt der Strom aus, hört das Halten auf und
-      die Anlage regelt binnen zehn Sekunden von selbst weiter.</p>
+    <p class="small muted" style="margin:12px 0 0">Capped at <b>6000 W</b> and
+      <b>60 minutes</b> per request in firmware. Nothing persists: when the timer
+      expires or power is lost, normal regulation resumes automatically within 10 s.</p>
     <p class="small" id="gh-state" style="margin:10px 0 0"></p>
 
-    <h2 style="margin-top:26px">Speicher-Betriebsart</h2>
-    <p class="hint">Hält die Lade- und Entladegrenzen des Speichers (DID 2226)
-      gegen dieselbe Regelung. Geschrieben werden nur die Extremwerte — null
-      und das, was der Manager selbst setzt —, deshalb muss niemand die Skala
-      dieses Datenpunkts kennen.</p>
+    <h2 style="margin-top:26px">Battery Storage Mode</h2>
+    <p class="hint">Holds the battery charge/discharge limits (DID 2226) against
+      self-consumption control.</p>
     <div class="row">
-      <label><span>Betriebsart</span>
+      <label><span>Mode</span>
         <select id="sh-mode" style="width:190px">
-          <option value="normal">normal (Manager entscheidet)</option>
-          <option value="steht still">steht still</option>
-          <option value="nur laden">nur laden, gibt nichts ab</option>
-          <option value="nur entladen">nur entladen, lädt nicht</option>
+          <option value="normal">normal (manager decides)</option>
+          <option value="steht still">idle (standby)</option>
+          <option value="nur laden">charge only (no discharge)</option>
+          <option value="nur entladen">discharge only (no charge)</option>
         </select></label>
-      <label><span>Dauer (Minuten)</span>
+      <label><span>Duration (minutes)</span>
         <input type="number" id="sh-min" value="15" min="1" max="60"
                style="width:110px"></label>
-      <button class="btn danger" id="sh-set" style="flex:0 0 auto">Setzen</button>
+      <button class="btn danger" id="sh-set" style="flex:0 0 auto">Set</button>
     </div>
     <p class="small" id="sh-state" style="margin:10px 0 0"></p>
   </div>
 
   <div class="card">
-    <h2>1 · Nur die Weboberfläche</h2>
-    <p class="hint">Diese drei Karten sind für die Entwicklung. Das normale
-      Update liegt unter <i>Einstellungen → Wartung</i>.</p>
-    <p class="hint"><b>Nicht</b> die Anwendung. Ändert nur, was der Browser zeigt — neue Bedienelemente aus der Firmware bleiben wirkungslos, wenn die Anwendung sie nicht kennt. Im Zweifel Karte&nbsp;3.</p>
-    <p class="hint">Die Oberfläche liegt auf der Storage-Partition, nicht in der
-      Firmware. Einzelne Dateien lassen sich hier direkt ersetzen — der schnelle
-      Weg, solange sich noch täglich etwas ändert. Nur für die kleinen
-      Webdateien (bis 256 KiB): die Datenbank <span class="mono">o3edb.bin</span>
-      gehört in Karte&nbsp;2, über diesen Weg hat sie das Gerät schon einmal
-      zum Stillstand gebracht.</p>
+    <h2>1 · Web UI Only</h2>
+    <p class="hint">These three cards are for development. Normal updates are under
+      <i>Settings → Maintenance</i>.</p>
+    <p class="hint">Replaces individual web files in <span class="mono">/data/www/</span>
+      (max 256 KiB per file; do not upload <span class="mono">o3edb.bin</span> here).</p>
     <div class="row">
-      <label><span>Dateien aus <span class="mono">storage_image/www/</span> (z. B. app.js.gz)</span>
+      <label><span>Files from <span class="mono">storage_image/www/</span> (e.g. app.js.gz)</span>
         <input type="file" id="fs-files" multiple></label>
-      <button class="btn" id="fs-upload" style="flex:0 0 auto" disabled>Hochladen</button>
+      <button class="btn" id="fs-upload" style="flex:0 0 auto" disabled>Upload</button>
     </div>
     <p class="small muted" id="fs-msg" style="margin:10px 0 0"></p>
   </div>
 
   <div class="card">
-    <h2>2 · Nur die Datenpunktdatenbank</h2>
-    <p class="hint">Ersetzt die gesamte Storage-Partition mit
-      <span class="mono">build/storage.bin</span> — nötig, wenn sich die
-      open3e-Datenpunktdatenbank geändert hat.</p>
-    <p class="hint">Datenpunkt-Auswahl, Scan-Ergebnis und Anlagenschema liegen
-      auf derselben Partition. Das Gerät liest sie vorher in den Arbeitsspeicher
-      und schreibt sie danach zurück. Fällt dabei der Strom aus, sind sie weg —
-      dafür ist die Sicherung da.</p>
+    <h2>2 · Datapoint Database Only</h2>
+    <p class="hint">Replaces the entire storage partition with
+      <span class="mono">build/storage.bin</span> (selection, scan, and plant profile
+      are buffered in RAM and restored automatically unless power is lost).</p>
     <div class="row">
-      <label><span>Storage-Abbild (storage.bin, 4 MB)</span>
+      <label><span>Storage Image (storage.bin, 4 MB)</span>
         <input type="file" id="st-file" accept=".bin"></label>
-      <button class="btn" id="st-upload" style="flex:0 0 auto" disabled>Hochladen und neu starten</button>
+      <button class="btn" id="st-upload" style="flex:0 0 auto" disabled>Upload and Restart</button>
     </div>
     <div id="st-progress" hidden style="margin-top:14px">
       <div class="bar"><i id="st-bar" style="width:0"></i></div>
@@ -1148,23 +1041,19 @@
   </div>
 
   <div class="card">
-    <h2>3 · Die Anwendung</h2>
-    <p class="hint">Die Firmware selbst. Alles, was nicht Oberfläche oder Datenbank ist, steckt hier — Busverkehr, MQTT, Discovery, Schreibpfad. Nach einer neuen Version ist das die Karte, die zählt.</p>
-    <p class="hint">Lade <span class="mono">build/open3e-gateway.bin</span> hoch.
-      Das Abbild wird in die zweite App-Partition geschrieben; die laufende
-      Firmware bleibt bis zum Schluss unangetastet.</p>
-    <p class="hint"><b>Nach dem Hochladen zwei Minuten nicht ausschalten.</b> Der
-      Neustart kann dauern, und die neue Firmware läuft eine Minute auf Probe;
-      ein Neustart in dieser Zeit holt die alte Version zurück.</p>
+    <h2>3 · Application Firmware</h2>
+    <p class="hint">Uploads <span class="mono">build/open3e-gateway.bin</span> to the
+      inactive OTA slot. The running firmware stays untouched until reboot.</p>
+    <p class="hint"><b>Do not power off for two minutes after uploading.</b> The new
+      firmware runs on trial for one minute before confirming itself.</p>
     <div class="warnbox" id="ota-rollback" hidden>
-      Diese Firmware läuft <b>auf Probe</b>. Bleibt das Gerät eine Minute lang
-      erreichbar, wird sie automatisch bestätigt. Sonst startet der Bootloader
-      beim nächsten Reset wieder die vorherige Version.
+      This firmware is running <b>on trial</b>. If the device stays reachable for one
+      minute it confirms automatically; otherwise the bootloader reverts on next reset.
     </div>
     <div class="row">
-      <label><span>Firmware-Datei (.bin)</span>
+      <label><span>Firmware File (.bin)</span>
         <input type="file" id="ota-file" accept=".bin"></label>
-      <button class="btn" id="ota-start" style="flex:0 0 auto" disabled>Hochladen und neu starten</button>
+      <button class="btn" id="ota-start" style="flex:0 0 auto" disabled>Upload and Restart</button>
     </div>
     <div id="ota-progress" hidden style="margin-top:14px">
       <div class="bar"><i id="ota-bar" style="width:0"></i></div>
@@ -1178,6 +1067,41 @@
 </main>
 </div>
 
-<script src="/app.js"></script>
+<script>
+(function () {
+  var KEY = "o3e_lang", lang = "en";
+  try { lang = localStorage.getItem(KEY) || "en"; } catch (e) {}
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-lang-switch]") : null;
+    if (!btn) return;
+    try { localStorage.setItem(KEY, btn.getAttribute("data-lang-switch")); } catch (e) {}
+    location.reload();
+  });
+  function loadJs(src) {
+    var s = document.createElement("script");
+    s.src = src;
+    document.body.appendChild(s);
+  }
+  if (lang === "de") {
+    fetch("/de.html", { cache: "no-cache" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      document.documentElement.lang = "de";
+      document.title = doc.title;
+      ["setup", "app"].forEach(function (id) {
+        var cur = document.getElementById(id), nxt = doc.getElementById(id);
+        if (cur && nxt) cur.parentNode.replaceChild(document.importNode(nxt, true), cur);
+      });
+      loadJs("/app.de.js");
+    }).catch(function () {
+      loadJs("/app.js");
+    });
+  } else {
+    loadJs("/app.js");
+  }
+})();
+</script>
 </body>
 </html>
