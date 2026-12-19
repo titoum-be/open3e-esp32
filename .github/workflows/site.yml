@@ -38,6 +38,11 @@ jobs:
         # so git refuses to read the repository without this.
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
+      - name: Apply ESP32-S3-ETH-8DI-8DO patch
+        run: |
+          git apply --check --ignore-whitespace patches/esp32-s3-eth-8di-8do.patch
+          git apply --ignore-whitespace patches/esp32-s3-eth-8di-8do.patch
+
       - name: Tag matches version.txt
         # A release is the pair of tag and version.txt. If they disagree, the
         # flash page would offer "v0.3.0" while the board reports 0.2.0 -- the
