@@ -21,6 +21,7 @@
 #include "o3e_codec.h"
 #include "o3e_db.h"
 #include "o3e_json.h"
+#include "poller.h"
 
 static const char *TAG = "ha";
 
@@ -633,6 +634,15 @@ static void publish_control(const mqtt_cfg_t *cfg, const char *dev_id,
     o3e_buf_adds(&cmdb, head);
     if (field) {
         o3e_buf_adds(&cmdb, "{\"");
+        /* DHW operation (531) is two bytes, Mode and State, and the controller
+         * goes by Mode: writing State alone with Mode left at 1 is accepted
+         * and ignored. Users of open3e switch it with 0000 and 0101 (open3e
+         * discussion #54), so the select sends Mode along: 0 for off, else 1
+         * (tco99ttocs, Vitodens 333-F, discussion #40). */
+        if (did == 531 && strcmp(field, "State") == 0) {
+            o3e_buf_adds(&cmdb, labels ? "Mode\": {{ 0 if m[value] == 0 else 1 }}, \""
+                                       : "Mode\": {{ 0 if value == 'Off' else 1 }}, \"");
+        }
         o3e_buf_adds(&cmdb, field);
         o3e_buf_adds(&cmdb, "\": ");
     }
@@ -1023,8 +1033,12 @@ static void ha_disco_walk_selection(bool clear)
         }
         ecu_device_prepare(&cfg, dev_id, sys, ecu);
 
+        /* Same device name the poller puts into {device}; an empty one left
+         * the state topic pointing nowhere (#37). */
+        char device[48];
+        poller_device_name(ecu, device, sizeof(device));
         char state_topic[256];
-        mqtt_pub_topic(state_topic, sizeof(state_topic), ecu, did, node->id, "",
+        mqtt_pub_topic(state_topic, sizeof(state_topic), ecu, did, node->id, device,
                        sel_str(it, "topic"));
 
         char path[192] = "";
