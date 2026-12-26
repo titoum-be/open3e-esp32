@@ -1,23 +1,8 @@
 diff --git a/main/CMakeLists.txt b/main/CMakeLists.txt
-index 2103fd7..98e9631 100644
+index 2103fd7..70b1982 100644
 --- a/main/CMakeLists.txt
 +++ b/main/CMakeLists.txt
-@@ -40,12 +40,13 @@ idf_component_register(
-     INCLUDE_DIRS "."
-     REQUIRES
-         esp_driver_gpio
-+        esp_driver_spi
-         esp_driver_twai
-+        esp_eth
-         esp_event
-         esp_http_server
-         esp_netif
-         esp_timer
--        esp_wifi
-         nvs_flash
-         app_update
-         esp_http_client
-@@ -61,4 +62,5 @@ idf_component_register(
+@@ -61,4 +61,5 @@ idf_component_register(
          espressif__mdns
          espressif__onewire_bus
          espressif__ds18b20
@@ -88,7 +73,7 @@ index e724ac4..093b6f0 100644
          set_error("no IP address yet");
          close(sock);
 diff --git a/main/net_prov.c b/main/net_prov.c
-index ea4fa43..ddfb5ad 100644
+index ea4fa43..67161e4 100644
 --- a/main/net_prov.c
 +++ b/main/net_prov.c
 @@ -5,224 +5,37 @@
@@ -191,7 +176,9 @@ index ea4fa43..ddfb5ad 100644
 -        vTaskDelete(NULL);
 -        return;
 -    }
--
++static esp_netif_t *netif_eth;
++static char eth_hostname[CFG_STR_MAX];
+ 
 -    uint8_t buf[512];
 -    while (setup_mode) {
 -        struct sockaddr_in src;
@@ -243,9 +230,7 @@ index ea4fa43..ddfb5ad 100644
 -/* ------------------------------------------------------------------ */
 -
 -static void start_ap(const wifi_cfg_t *cfg, bool alongside_sta);
-+static esp_netif_t *netif_eth;
-+static char eth_hostname[CFG_STR_MAX];
- 
+-
 -/* Called once the stored network has stayed unreachable for NET_STA_TIMEOUT_MS.
 - *
 - * The device switches to AP+STA rather than to AP alone, and keeps retrying in
@@ -332,13 +317,7 @@ index ea4fa43..ddfb5ad 100644
  static void start_time_sync(void)
  {
      static bool started;
-@@ -246,217 +59,143 @@ bool net_time_valid(void)
- {
-     time_t now = 0;
-     time(&now);
--    /* Anything before 2023 is the epoch the clock starts at, not a real date. */
-     return now > 1672531200;
- }
+@@ -252,211 +65,148 @@ bool net_time_valid(void)
  
  static void start_mdns(const char *hostname)
  {
@@ -352,8 +331,20 @@ index ea4fa43..ddfb5ad 100644
 +    started = true;
      mdns_hostname_set(hostname);
      mdns_instance_name_set("open3e CAN gateway");
-     mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
-     ESP_LOGI(TAG, "mDNS: http://%s.local", hostname);
+-    mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
+-    ESP_LOGI(TAG, "mDNS: http://%s.local", hostname);
++    /* Advertise the port the interface actually listens on. A client that
++     * finds _http on port 80 would get a connection refused once HTTPS is
++     * switched on. */
++    sys_cfg_t sys;
++    sys_cfg_get(&sys);
++    if (sys.https_enabled) {
++        mdns_service_add(NULL, "_https", "_tcp", 443, NULL, 0);
++        ESP_LOGI(TAG, "mDNS: https://%s.local", hostname);
++    } else {
++        mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
++        ESP_LOGI(TAG, "mDNS: http://%s.local", hostname);
++    }
  }
  
 -/* `alongside_sta` distinguishes the fallback case -- a station connection that
