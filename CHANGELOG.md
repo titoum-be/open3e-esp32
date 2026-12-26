@@ -11,6 +11,31 @@ bis dahin auf der Flash-Seite lag.
 
 ## Unveröffentlicht
 
+### Hinzugefügt
+
+- **Optionale Anmeldung und HTTPS für die Weboberfläche.** Unter
+  *Einstellungen → Sicherheit* lässt sich eine HTTP-Basic-Anmeldung
+  einschalten, wahlweise nur für Oberfläche und Verwaltung (Sicherung, Update,
+  Zurücksetzen, WLAN, Einstellungen, Neustart) oder für die ganze `/api/*`.
+  Ohne API-Schutz läuft ioBroker.e3oncan unverändert weiter; mit API-Schutz
+  antwortet die REST-Schnittstelle ohne Zugangsdaten mit `401`. Das Passwort
+  liegt nur als gesalzener SHA-256-Hash im NVS. Unabhängig davon kann das
+  Gerät auf HTTPS umschalten (Port 443, selbstsigniertes Zertifikat, pro Gerät
+  erzeugt). Beides ist standardmäßig aus. Von nest000 (#34),
+  siehe `docs/sicherheit.md`.
+- **Pufferspeicher ohne eigenen Fühler.** Die Anlagenerkennung findet ihn an
+  der Puffer-Hysterese (DID 1593), die das Steuergerät ohne Puffer ablehnt; das
+  Schema zeigt ihn dann ohne Temperatur. Liefert der Fühler der hydraulischen
+  Weiche (DID 282) einen Wert, steht dieser als Puffertemperatur im Schema;
+  bei der Vitocal 200-A ie ist der Puffer die Weiche (Xtra123, #36).
+
+### Behoben
+
+- **Warmwasser aus Home Assistant ein- und ausschalten (DID 531).** Das
+  `select` schrieb nur `State` und ließ `Mode` auf 1; die Regelung übernahm
+  das nicht. Es sendet jetzt `Mode` mit, 0 für „Off“, sonst 1
+  (tco99ttocs, #40).
+
 ## 0.6.0 — 2026-12-19
 
 Mehr Werte im Schema und in Home Assistant: COP und Jahresarbeitszahl an

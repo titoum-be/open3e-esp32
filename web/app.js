@@ -1690,6 +1690,9 @@ function markFieldsUnsupported(ids, present, noteId, text) {
   }
 }
 
+let secHasPass = false;
+let secHttpsWas = false;
+
 async function loadSettings() {
   const s = await api("/api/settings");
   $("mq-enabled").checked = s.mqtt.enabled;
@@ -1718,6 +1721,24 @@ async function loadSettings() {
   $("wg-psk").value = "";
   $("wg-psk").placeholder = wg.hasPresharedKey ? "unverändert" : "";
   markUnsupported("card-wg", "wireguard" in s, "WireGuard");
+  const sec = s.security || {};
+  secHasPass = !!sec.hasPassword;
+  $("sec-auth").checked = !!sec.authEnabled;
+  $("sec-user").value = sec.user || "admin";
+  $("sec-pass").value = "";
+  $("sec-pass2").value = "";
+  $("sec-pass").placeholder = secHasPass ? "unverändert" : "mindestens 8 Zeichen";
+  $("sec-api").checked = sec.apiProtected !== false;
+  $("sec-https").checked = !!sec.https;
+  secHttpsWas = !!sec.https;
+  $("sec-https-state").textContent = sec.httpsActive
+    ? "HTTPS ist aktiv: Das Gerät ist nur noch auf Port 443 erreichbar."
+    : sec.https
+      ? "HTTPS ist eingestellt, der Server läuft aber gerade nicht verschlüsselt. "
+        + "Nach dem nächsten Neustart erneut prüfen."
+      : "HTTP auf Port 80. HTTPS ist aus.";
+  markUnsupported("card-security", "security" in s, "die Anmeldung");
+  markUnsupported("card-https", "security" in s, "HTTPS");
   $("sys-write").checked = s.system.writeEnabled;
   $("sys-rawwrite").checked = s.system.rawWriteEnabled;
   $("sys-rawids").value = s.system.rawCanIds || "";
@@ -1800,6 +1821,24 @@ function contactModeChanged(i) {
 });
 
 async function saveSettings() {
+  const newPass = $("sec-pass").value;
+  const repeatPass = $("sec-pass2").value;
+  if (newPass || repeatPass) {
+    if (newPass !== repeatPass) {
+      toast("Die beiden Passwörter stimmen nicht überein.", "err");
+      return;
+    }
+    if (newPass.length < 8) {
+      toast("Das Passwort braucht mindestens 8 Zeichen.", "err");
+      return;
+    }
+  }
+  if ($("sec-auth").checked && !secHasPass && !newPass) {
+    toast("Zum Aktivieren der Anmeldung bitte ein Passwort eintragen.", "err");
+    return;
+  }
+  const secUser = $("sec-user").value.trim() || "admin";
+
   const body = {
     mqtt: {
       enabled: $("mq-enabled").checked,
@@ -1857,20 +1896,46 @@ async function saveSettings() {
         source: $("knx-src").value,
       } }),
     },
+    ...(CAPS["card-security"] === false ? {} : { security: {
+      authEnabled: $("sec-auth").checked,
+      apiProtected: $("sec-api").checked,
+      user: secUser,
+      https: $("sec-https").checked,
+    } }),
   };
   /* Only send the password when one was actually typed, so the stored value
      survives an unrelated settings change. */
   if ($("mq-pass").value) body.mqtt.pass = $("mq-pass").value;
+  if (newPass && body.security) body.security.pass = newPass;
   if (body.wireguard) {
     if ($("wg-priv").value) body.wireguard.privateKey = $("wg-priv").value.trim();
     if ($("wg-psk").value) body.wireguard.presharedKey = $("wg-psk").value.trim();
   }
 
   try {
-    await api("/api/settings", { method: "PUT", body: JSON.stringify(body) });
+    const res = await api("/api/settings", { method: "PUT", body: JSON.stringify(body) });
     $("mq-pass").value = "";
+    $("sec-pass").value = "";
+    $("sec-pass2").value = "";
     $("wg-priv").value = "";
     $("wg-psk").value = "";
+    if (res.restarting) {
+      /* Not waitForRestart(): when the login was just enabled, /api/status
+       * answers 401 and that helper would keep polling forever. */
+      const httpsChanged = $("sec-https").checked !== secHttpsWas;
+      const target = httpsChanged
+        ? `${$("sec-https").checked ? "https" : "http"}://${location.hostname}`
+        : null;
+      toast("Gespeichert. Das Gerät startet neu.", "ok");
+      setTimeout(() => {
+        if (target) {
+          location.href = target;
+        } else {
+          location.reload();
+        }
+      }, 20000);
+      return;
+    }
     toast("Einstellungen gespeichert.", "ok");
     loadSettings();
   } catch (e) {
@@ -2084,6 +2149,20 @@ function initApp() {
   $("em-only-seen").onchange = () => loadMeter().catch(() => {});
 
   $("set-save").onclick = saveSettings;
+  $("sec-regen").onclick = async () => {
+    if (!confirm("Neues Zertifikat erzeugen? Das Gerät startet dabei neu.")) return;
+    try {
+      await api("/api/settings", {
+        method: "PUT",
+        body: JSON.stringify({ security: { regenerateCert: true } }),
+      });
+      toast("Zertifikat wird beim Neustart erzeugt.", "ok");
+      const proto = $("sec-https").checked ? "https" : "http";
+      setTimeout(() => { location.href = `${proto}://${location.hostname}`; }, 20000);
+    } catch (e) {
+      toast(e.message, "err");
+    }
+  };
   $("evcc-copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText($("evcc-yaml").textContent);
@@ -2706,7 +2785,7 @@ const PLANT_PROBE = [
       284, 286, 288, 290, 1415, 1416, 1417, 1418, 933, 934, 935, 936, 627, 628, 629, 630,
       318, 376, 1043, 273, 275, 381, 386, 491, 1044,
       2574, 2340, 2352, 2487, 2342, 2611, 2498, 2850, 2486, 2494,
-      952, 1549, 1238, 1660, 377, 2623].map((did) => ({ role: "indoor", did })),
+      952, 1549, 1238, 1660, 377, 2623, 1593, 282].map((did) => ({ role: "indoor", did })),
   /* outdoor: refrigerant circuit */
   ...[2346, 2569, 2568, 2570, 2342, 321, 322, 324, 325, 1772, 2334, 2333, 320, 355,
       388, 389, 390, 391, 1773, 1775, 1776, 374, 2884, 2885, 377]
@@ -2887,7 +2966,19 @@ function derivePlant() {
       && !has("indoor", 376) && has("indoor", 1043) && !allengraMissing,
     dhw: fitted("indoor", 271) || dhwLayers.length > 0,
     dhwDid: fitted("indoor", 271) ? 271 : (dhwLayers[0] || 271),
-    buffer: [281, 279, 277, 3016, 3017, 3018].filter((d) => fitted("indoor", d)),
+    /* A buffer without sensors of its own may still be measured at the
+       hydraulic separator terminal (282), as on a Vitocal 200-A ie where
+       the buffer is the separator (Xtra123, discussion #36). Only taken
+       where the buffer hysteresis says there is a buffer at all. */
+    buffer: (() => {
+      const own = [281, 279, 277, 3016, 3017, 3018].filter((d) => fitted("indoor", d));
+      return own.length || !fitted("indoor", 1593) || !fitted("indoor", 282) ? own : [282];
+    })(),
+    /* A buffer without its own sensor: the controller then still answers
+       the buffer hysteresis, which it refuses without a buffer (0x22 on a
+       Vitocal 250-A). The min/max setpoints on 3106 come back either way
+       and say nothing (Xtra123, discussion #36). */
+    bufferCfg: fitted("indoor", 1593),
     circuits,
     heater: !!roles.heater || (heaterPower && heaterPower.Power > 0),
     heaterW: heaterPower ? heaterPower.Power : 0,
@@ -3128,7 +3219,7 @@ function plantParts(p) {
     discharge: p.discharge, oil: p.oil, heatkw: p.heatPower, elw: p.elPower,
     cop: !p.boiler && p.cop, jaz: !p.boiler && p.jaz, jazc: !p.boiler && p.jazCool, gas: p.boiler && p.gas, eff: p.boiler && p.efficiency,
     water: true, bret: p.boiler && p.returnSensor, pump: p.pump, press: p.pressure, massflow: p.flowSensor,
-    dhw: p.dhw, heater: p.heater, buffer: p.buffer.length > 0,
+    dhw: p.dhw, heater: p.heater, buffer: p.buffer.length > 0 || p.bufferCfg,
     circ: p.circulation, divert: !!p.diverter,
     hk1: p.circuits.some((c) => c.n === 1), hk2: p.circuits.some((c) => c.n === 2),
     hk3: p.circuits.some((c) => c.n === 3), hk4: p.circuits.some((c) => c.n === 4),
@@ -3191,7 +3282,7 @@ function buildBoilerSvg(p) {
     V("solroof", 834, 152), L(812, 216, "Kollektor", "start"),
     V("solbot", 782, 258, "start"), L(782, 272, "Speicher unten", "start"));
   g("circ", svPump(898, 225, 0), V("circ", 898, 200), L(898, 255, "Zirkulation"));
-  g("buffer", svTank(73, 290, 34, 56), V("buf", 90, 285), L(90, 362, "Puffer"));
+  g("buffer", svTank(73, 290, 34, 56), ...(p.buffer.length ? [V("buf", 90, 285)] : []), L(90, 362, "Puffer"));
   [1, 2, 3, 4].forEach((n, i) => {
     const x = 640 + i * 84;
     const c = p.circuits.find((k) => k.n === n);
@@ -3287,7 +3378,7 @@ function buildPlantSvg(p) {
     svTank(885, 196, 34, 50), L(902, 176, "Warmwasser"), V("dhw", 902, 190));
   /* In the common flow, before the diverter valve: it heats both ways. */
   g("heater", svHeater(700, 260), V("heater", 700, 230), L(700, 244, "Heizstab"));
-  g("buffer", svTank(790, 196, 34, 50), L(807, 176, "Puffer"), V("buf", 807, 190));
+  g("buffer", svTank(790, 196, 34, 50), L(807, 176, "Puffer"), ...(p.buffer.length ? [V("buf", 807, 190)] : []));
   /* heating circuits as a row of boxes below the flow line */
   [1, 2, 3, 4].forEach((n, i) => {
     const x = 700 + i * 84;
@@ -3713,7 +3804,8 @@ function renderPlant() {
   }
   kv("Umschaltventil", p.diverter ? T("ja (DID {1})", p.diverter) : T("nein"));
   kv("Warmwasserspeicher", yesno(p.dhw));
-  kv("Pufferspeicher", p.buffer.length ? T("ja (DID {1})", p.buffer.join(", ")) : T("nein"));
+  kv("Pufferspeicher", p.buffer.length ? T("ja (DID {1})", p.buffer.join(", "))
+    : p.bufferCfg ? T("ja, ohne Fühler (DID {1})", 1593) : T("nein"));
   const CIRCUIT_DE = {
     NormalCentralHeating: "Heizung", UnderFloorCentralHeating: "Fußbodenheizung",
     SwimmingPool: "Schwimmbad", Baseboard: "Sockelheizung", Radiator: "Heizkörper",
